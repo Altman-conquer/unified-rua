@@ -335,19 +335,17 @@ function openPair(){
  render();playBoth();
  dispose=()=>{cancelAnimationFrame(raf);stop()};
 }
-function film(){
- const url=root+'overview.mp4';
- show('film','Unified-RUA in 30 seconds',
- '<video class="film" playsinline controls autoplay muted poster="'+root+'social.jpg" src="'+url+'" aria-label="Project overview"></video><div class="utility-links">'+linkButton()+'<a download="Unified-RUA.mp4" class="textlink" href="'+url+'">'+ic('download')+'Save video</a></div><div class="footnote film-note">Silent film · Simulated motion, inference waits omitted</div>','#watch');
- safePlay($('.film'));
-}
 function share(){
  const link=deployed?'<button class="btn small" data-do="copylink">'+ic('link')+'Copy link'+'</button>':'';
  const native=deployed&&navigator.share?'<button class="btn small" data-do="native">'+ic('share')+'Share'+'</button>':'';
- const local=deployed?'':'Save the project card or the video to share.';
+ const filePreview=location.protocol==='file:';
+ const local=deployed?'':filePreview?'Open a project cover in a new tab to save it.':'Download a project cover.';
  const cover='social.jpg';
- const files=[[cover,'Cover image'],['overview.mp4','30s film']];
- const links=files.map(([file,label])=>'<a class="btn small" download="Unified-RUA-'+file+'" href="'+root+file+'">'+ic('download')+label+'</a>').join('');
+ const files=[[cover,'Wide cover'],['social-portrait.jpg','3:4 cover']];
+ const links=files.map(([file,label])=>{
+  const delivery=filePreview?'target="_blank" rel="noopener"':'download="Unified-RUA-'+file+'"';
+  return '<a class="btn small" '+delivery+' href="'+root+file+'">'+ic(filePreview?'arrow':'download')+label+'</a>';
+ }).join('');
  show('share','Share Unified-RUA','<div class="share-box"><img src="'+root+cover+'" width="1200" height="630" style="height:auto" alt="Unified-RUA"><p>'+local+'</p><div class="share-actions">'+native+link+links+'</div></div>');
  if(deployed && typeof window.qrcode==='function'){
   const qr=window.qrcode(0,'M');qr.addData(publicUrl());qr.make();
@@ -358,7 +356,7 @@ function share(){
  }
 }
 const actions={
- prev:()=>railMove(-1),next:()=>railMove(1),all:more,film:()=>film(),share,
+ prev:()=>railMove(-1),next:()=>railMove(1),all:more,share,
  pair:openPair,
  compareClips:openPair,
  close:()=>modal.close(),back:()=>change(-1),forward:()=>change(1),
@@ -385,18 +383,17 @@ function deepLink(){
  const clip=scenes.findIndex(s=>hash==='#replay-'+s.dataset.cue);
  if(clip>=0)openDemo(clip);
  else if(/^#figure-[1-7]$/.test(hash))openFigure(Number(hash.slice(-1))-1);
- else if(hash==='#watch')film();
  else if(hash==='#pair')openPair();
  else{
    if(modal.open)modal.close();
    if(hash==='#demos'||hash.startsWith('#demos-'))openCollection(hash);
  }
 }
-// Compare recorded motions on demand. Hold the shorter run at its real end.
+// Compare recorded motions automatically in view, holding final frames briefly before looping.
 (function(){
  const root=$('#decision'),runs=$$('.decision-run',root),clips=runs.map(el=>$('video',el));
  const [long,short]=clips,button=$('#play-decision'),legend=$('.decision-legend',root),bar=$('.decision-time',root);
- let status='initial',frame=0,round=0;
+ let status='initial',frame=0,round=0,loopTimer=0,userPaused=false,inView=false;
  function setStatus(value){
   if(value===status)return;
   status=value;
@@ -408,22 +405,31 @@ function deepLink(){
   legend.hidden=!bar.hidden;
   root.dataset.playback=status;
  }
- function stop(next='paused'){
+ function stop(next='paused',manual=false){
+  if(manual)userPaused=true;
+  clearTimeout(loopTimer);
   round++;
   cancelAnimationFrame(frame);
   for(const v of clips)v.pause();
-  if(next==='complete')runs.forEach(el=>el.classList.add('complete'));
+  if(next==='complete'){
+   runs.forEach(el=>el.classList.add('complete'));
+   if(!userPaused&&!motion.matches&&inView&&!modal.open&&!document.hidden){
+    loopTimer=setTimeout(()=>{if(!userPaused&&inView&&!modal.open&&!document.hidden)play(false)},2200);
+   }
+  }
   setStatus(next);
  }
  function paint(){
   if(status!=='playing')return;
-  if(long.ended){stop('complete');return}
+  if(long.ended){stop('complete',false);return}
   if(long.duration>0)bar.style.setProperty('--played',Math.min(1,long.currentTime/long.duration));
   if(short.ended)runs[1].classList.add('complete');
   else if(!short.seeking&&short.readyState>=2&&long.currentTime<short.duration&&Math.abs(long.currentTime-short.currentTime)>.14)short.currentTime=long.currentTime;
   frame=requestAnimationFrame(paint);
  }
- async function play(){
+ async function play(manual=false){
+  if(manual)userPaused=false;
+  clearTimeout(loopTimer);
   const ticket=++round,startAt=status==='paused'?long.currentTime:0;
   if(status!=='paused'){
    runs.forEach(el=>el.classList.remove('complete','has-frame'));
@@ -435,7 +441,6 @@ function deepLink(){
    const active=clips.filter(v=>!Number.isFinite(v.duration)||startAt<v.duration);
    await Promise.all(active.map(v=>v.play()));
    if(ticket!==round)return;
-   // A cold network can start one recording before the other has buffered.
    if(active.some(v=>Math.abs(v.currentTime-startAt)>.1)){
     for(const v of active)v.currentTime=startAt;
     await Promise.all(active.filter(v=>v.paused).map(v=>v.play()));
@@ -445,15 +450,45 @@ function deepLink(){
    paint();
   }catch{
    if(ticket!==round)return;
-   stop('complete');
-   toast('Playback unavailable. Both final frames are shown.');
+   stop('complete',false);
+   if(manual)toast('Playback unavailable. Both final frames are shown.');
   }
  }
- button.onclick=()=>status==='playing'?stop():play();
- document.addEventListener('refresh-media',()=>{if(status==='playing'&&(modal.open||document.hidden))stop()});
+ button.onclick=()=>status==='playing'?stop('paused',true):play(true);
+ document.addEventListener('refresh-media',()=>{if(status==='playing'&&(modal.open||document.hidden))stop('paused',false)});
  new IntersectionObserver(([entry])=>{
-  if(!entry.isIntersecting&&status==='playing')stop();
- }).observe(root);
+  inView=entry.isIntersecting;
+  if(!inView&&status==='playing')stop('paused',false);
+  else if(inView&&!userPaused&&!motion.matches&&status==='initial'&&!modal.open&&!document.hidden)play(false);
+ },{threshold:0.25}).observe(root);
+})();
+
+// Figure 7, directional edit. The paths show directions, not measured coordinates.
+(() => {
+  const board=$('.direction-test');
+  const buttons=$$('[data-direction-key]',board);
+  const note=$('#direction-note');
+  function emphasize(which){
+    board.dataset.direction=which;
+    for(const button of buttons){
+      button.setAttribute('aria-pressed',String(which===button.dataset.directionKey));
+    }
+    note.textContent=which==='both'?'Predicted motion · Schematic':'Predicted motion to the '+which+' · Schematic';
+  }
+  for(const button of buttons){
+    button.addEventListener('click',()=>{
+      const next=button.dataset.directionKey;
+      emphasize(board.dataset.direction===next?'both':next);
+    });
+  }
+  board.addEventListener('keydown',event=>{
+    if(event.key==='Escape')emphasize('both');
+    if(!['ArrowLeft','ArrowRight'].includes(event.key))return;
+    event.preventDefault();
+    const next=buttons[event.key==='ArrowLeft'?0:1];
+    next.focus({preventScroll:true});
+    emphasize(next.dataset.directionKey);
+  });
 })();
 
 // Four operations per teaching stage. The recordings span multiple policy calls.
@@ -512,7 +547,8 @@ const steps=[
 const walk=$('#walk'),walkClip=$('#flow-clip'),fx=$('#flow-image'),tog=$('#walk-toggle'),ways=$$('[data-way]');
 const flowNodes=$$('.flow-node',walk),walkBeats=$$('[data-beat-select]',walk),walkStream=$('#walk-stream');
 const walkEnd=steps.length*flowNodes.length-1;
-let way=0,beat=0,walkTime=0,walkRAF=0,walkTick=0,walkVisible=false,walkSpeed=1;
+const stageNames=['Plan','Repair','Grasp','Place','Close'];
+let way=0,beat=0,walkTime=0,walkRAF=0,walkTick=0,walkVisible=false,walkSpeed=1,walkLoopTimer=0;
 let running=!motion.matches&&!navigator.connection?.saveData;
 let selectedMotion=false,clipUnavailable=false;
 const walkPlayable=()=>running&&walkVisible&&!modal.open&&!document.hidden;
@@ -633,7 +669,15 @@ function renderWalk(position,elapsed=0){
  showTokens(item.groups);
  txt('#walk-title',item.notes[beat][0]);
  txt('#walk-detail',item.notes[beat][1]);
- txt('#walk-index',(beat+1)+' / '+flowNodes.length);
+ txt('#walk-index','Stage '+(way+1)+'/'+steps.length+' · '+(beat+1)+'/'+flowNodes.length);
+ txt('#stage-counter','Stage '+(way+1)+' of '+steps.length+' · '+stageNames[way]);
+ const loopBox=$('#next-stage-loop');
+ if(loopBox){
+  const isLast=way===steps.length-1;
+  loopBox.dataset.active=String(!isLast&&beat===3);
+  loopBox.dataset.done=String(isLast&&beat===3);
+  txt('#loop-pill',isLast?'All 5 stages complete · Replay ↺':'Next stage → 0'+(way+2)+' '+stageNames[way+1]);
+ }
  ways.forEach((button,k)=>{
    button.setAttribute('aria-pressed',String(k===way));
    button.dataset.position=k<way?'past':k===way?'current':'future';
@@ -664,19 +708,24 @@ function drawWalk(time){
  if(walkTime>=walkDuration()){
    if(walkIndex()<walkEnd)renderWalk(walkIndex()+1,walkTime-walkDuration());
    else{
-     running=false;walkTime=walkDuration();
-     walkIcon();walkPart();return;
+     walkTime=walkDuration();
+     walkIcon();walkPart();
+     clearTimeout(walkLoopTimer);
+     walkLoopTimer=setTimeout(()=>{if(walkPlayable())renderWalk(0,0);resumeWalk()},2400);
+     return;
    }
  }else walkPart();
  walkRAF=requestAnimationFrame(drawWalk);
 }
 function resumeWalk(){
+ clearTimeout(walkLoopTimer);
  cancelAnimationFrame(walkRAF);walkTick=0;
  syncWalkClip();
  if(walkPlayable())walkRAF=requestAnimationFrame(drawWalk);
 }
 function jumpWalk(position){
  if(position<0||position>walkEnd)return;
+ clearTimeout(walkLoopTimer);
  running=false;
  // Manual navigation shows a motion's last frame. Play starts the selected motion.
  const item=steps[Math.floor(position/flowNodes.length)];
@@ -687,6 +736,7 @@ ways.forEach((b,i)=>b.onclick=()=>jumpWalk(i*flowNodes.length));
 walkBeats.forEach((b,i)=>b.onclick=()=>jumpWalk(way*flowNodes.length+i));
 $('#walk-prev').onclick=()=>jumpWalk(walkIndex()-1);
 $('#walk-next').onclick=()=>jumpWalk(walkIndex()+1);
+$('#loop-pill').onclick=()=>jumpWalk(way<steps.length-1?(way+1)*flowNodes.length:0);
 walk.addEventListener('keydown',event=>{
  if(event.altKey||event.metaKey||event.ctrlKey||!['ArrowLeft','ArrowRight'].includes(event.key))return;
  event.preventDefault();
@@ -813,7 +863,7 @@ choose('suite',key=>{
 // Keep the active control call separate from the most recent reasoning turn.
 const twoDigits=n=>String(n).padStart(2,'0');
 const tracePanel=$('#live-call'),jumpStrip=$('#think-stops'),turnCards=$('#trace-cards');
-const actionDots=$('#command-strip');
+const actionDots=$('#command-strip'),thinkLine=$('#think-line');
 let traceKey='',lastDot=-1;
 function recordedCall(tool){
  return tool.name+'('+JSON.stringify(tool.arguments)+')';
@@ -821,8 +871,6 @@ function recordedCall(tool){
 function toolText(d,decision,received=true){
  const tool=decision.tool;
  if(tool.name==='query_sensor')return 'query_sensor("stove")'+(received?' → '+d.temp+'°C':'');
- // The recorded repair keeps its function name and arguments. For examples,
- // describe the effect of the operation in the same words as the walkthrough.
  if(decision.source==='Example'){
   if(tool.name==='todo_write')return 'Create subgoals · '+tool.steps.join(' → ');
   if(tool.name==='todo_patch'){
@@ -832,6 +880,11 @@ function toolText(d,decision,received=true){
   }
  }
  return recordedCall(tool);
+}
+function originLabel(item){
+ if(item.source==='Recorded')return 'Recorded log';
+ if(item.tool&&item.tool.name==='query_sensor')return 'Recorded sensor call';
+ return 'Subgoal transition';
 }
 function jumpToCall(n,show=false){
  video.pause();
@@ -857,13 +910,14 @@ function buildDecisions(rec){
    row.className='trace-row';
    const lines=[];
    function line(text,kind=''){lines.push('<code class="'+kind+'">'+escape(text)+'</code>')}
-   line('<think>'+item.thought+'</think>','thought');
+   if(item.source==='Recorded'){
+     line('<think>'+item.thought+'</think>','thought');
+   }
    line(toolText(rec,item),'tool');
    if(item.after){
-     line('<think>'+item.after+'</think>','thought');
      line('“'+rec.reply+'”','reply');
    }
-   const origin=item.after?'Training text · recorded reading and reply':item.source;
+   const origin=originLabel(item);
    row.innerHTML='<button type="button" title="Jump to this call"><span>'+ic('right')+'Call '+number+'</span><small>'+asSeconds(eventTime)+'</small></button>'+
      '<div><div class="trace-title"><b>'+escape(item.label)+'</b><small>'+escape(origin)+'</small></div>'+lines.join('')+'</div>';
    $('button',row).onclick=()=>jumpToCall(item.at,true);
@@ -882,21 +936,24 @@ function renderDecision(rec,idx,t,step,waiting){
    const label=thinking?'Think':'Fast';
    clockBox.dataset.mode=label;
    txt('#clock-route',label+' mode');
-   txt('#event-title',(thinking?'Think':'Previous Think')+' · Call '+twoDigits(prev.at));
-   txt('#trace-origin',prev.source);
-   const note=prev.after&&received?prev.after:prev.thought;
+   txt('#event-title',(thinking?'Think':'Previous stage')+' · Call '+twoDigits(prev.at));
+   txt('#trace-origin',originLabel(prev));
+   const isRecordedThought=prev.source==='Recorded';
+   if(thinkLine){
+     const tags=$$('.think-tag',thinkLine);
+     tags.forEach(tg=>tg.hidden=!isRecordedThought);
+   }
+   const note=isRecordedThought?prev.thought:(prev.after&&received?'Sensor reading received ('+rec.temp+'°C) → choose '+rec.destination:prev.thought);
    txt('#think-body',note);
    let caption=rec.moves[idx];
    if(received)caption=waiting?'The sensor reads '+rec.temp+'°C. Compare it with 60°C.':'“'+rec.reply+'”';
    txt('#episode-reply',caption);
    tracePanel.dataset.source=prev.source;
    tracePanel.dataset.current=String(thinking);
-   // Only a current Think turn may display a tool command. A Fast turn
-   // has no text prefix. Its prior context is shown once, above the action.
    if(thinking){
       txt('#event-result',toolText(rec,prev,received));
    }else{
-      txt('#event-result','<|box_start|> → 25 queries · No tool call');
+      txt('#event-result','<|box_start|> → 25 queries · Direct trajectory');
    }
    for(const b of jumpStrip.children){
      b.setAttribute('aria-pressed',String(+b.dataset.inspect===prev.at));

@@ -1,6 +1,4 @@
----
-layout: null
----
-{% assign origin = site.github.url | replace_first: 'http://', 'https://' %}{% assign tail = origin | slice: -1, 1 %}{% if tail == '/' %}{% assign length = origin | size | minus: 1 %}{% assign origin = origin | slice: 0, length %}{% endif %}<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>{{ origin }}/</loc></url>
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://altman-conquer.github.io/unified-rua/</loc></url>
 </urlset>

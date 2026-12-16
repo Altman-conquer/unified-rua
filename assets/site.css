@@ -776,6 +776,11 @@ article{min-width:0;max-width:1000px}
 .walk-summary{display:flex;align-items:flex-start;gap:14px;margin:0 calc(0px - var(--pad));padding:15px var(--pad);min-height:79px;color:#394955;background:#f6f9f9;border-top:1px solid #e4eaea;font-size:14px;line-height:1.65}
 .step-index{font:550 12px/1.5 var(--mono);letter-spacing:-.04em;white-space:nowrap;padding:3px 8px;border-radius:6px;color:#196066;background:#e0efef}
 #walk-title{color:#173337;font-weight:650}
+@media(min-width:1271px){
+ #walk-stream{gap:4px}
+ #walk-stream .ic{width:12px}
+ #walk-stream .tok{padding-inline:6px}
+}
 @media(min-width:741px) and (max-width:1270px){
  .token-box{gap:11px;min-height:81px}
  #walk-stream{gap:4px}
@@ -827,12 +832,21 @@ article{min-width:0;max-width:1000px}
  .walk-summary{padding-block:12px;gap:9px;font-size:13px;line-height:1.5;min-height:84px}
  .step-index{font-size:11px;padding:2px 6px}
 }
+/* Keep each new operation with its result as the token stream grows. */
+@media(max-width:460px){
+ #walk-stream:has(>.tok:nth-child(7))::before,
+ #walk-stream:has(>.tok:nth-child(9))::after{content:"";flex:0 0 100%;order:1;height:0}
+ #walk-stream>:nth-child(n+4){order:2}
+ #walk-stream:has(>.tok:nth-child(9))::after{order:3}
+ #walk-stream>:nth-child(n+8){order:4}
+ #walk-detail{text-wrap:pretty}
+ .token-box{min-height:126px}
+}
 @media(max-width:420px){
  .walk{--space:20px}
  .episode-tag{font-size:10px;gap:4px}
  .signal-dot{display:none}
 }
-@media(max-width:387px){.token-box{min-height:114px}}
 @media(max-width:372px){
  .episode-tag{font-size:10px;gap:3px}
  .walk-tools{gap:3px}

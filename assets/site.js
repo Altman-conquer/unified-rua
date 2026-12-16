@@ -278,7 +278,7 @@ function openDemo(n){
  const item=scenes[index],{cue,story,sim,request,reply}=item.dataset;
  const title=$('.scene-caption span',item).textContent;
  const desc=cue==='rotation'?'Failed trial':'Simulation';
- const last=cue==='drawer'?'<b>'+'Recorded tool call'+'</b><code>todo_patch({"in_progress":"1","reopen":["1"]})</code>':'';
+ const last=cue==='drawer'?'<b>Reopen subgoal · Recorded tool call</b><code>'+escape(recordedCall(episodeData.drawer.call))+'</code>':'';
  const url=item.getAttribute('href');
  const raw='<video class="'+(sim.startsWith('RoboTwin')?'twin':'')+'" controls playsinline muted autoplay poster="'+media+cue+'.jpg" src="'+url+'" aria-label="'+escape(title)+'"></video>';
  show('demo',title,'<div class="clip-detail">'+raw+'<div class="clip-story"><div class="mono">'+sim+' · '+desc+'</div><p>'+escape(story)+'</p><div class="transcript" lang="en"><b>'+'Instruction'+'</b>'+escape(request)+(reply?'<b>'+'Model reply'+'</b>“'+escape(reply)+'”':'')+last+'</div><small>'+'Recorded simulation. Playback omits model waiting time.'+'</small>'+linkButton()+'</div></div>','#replay-'+cue,gallery.length>1?(gallery.indexOf(item)+1)+' / '+gallery.length:'');
@@ -459,25 +459,25 @@ function deepLink(){
 // Four operations per teaching stage. The recordings span multiple policy calls.
 const steps=[
  {decision:'Think',from:0,to:0,times:[2.75,2.5,2.8,2.35],
-  op:'todo_write',list:['current','pending','pending'],
-  captions:['The bowl is on the table.','Think to plan the task.','Write three subgoals.','Save the plan for later.'],
+  op:'Create subgoals',list:['current','pending','pending'],
+  captions:['The bowl is on the table.','Think to plan the task.','Set three steps in order.','Save the plan for later.'],
   notes:[
    ['Read the task.','The VLM reads the instruction, camera views and arm state.'],
    ['Choose Think mode.','The first token tells the model to plan before moving.'],
-   ['Write the plan.','The agent writes three subgoals and starts with grasping.'],
+   ['Create subgoals.','The agent breaks the task into grasping the bowl, placing it in the drawer and closing the drawer.'],
    ['Save the list.','The next turn can read the plan before the arm moves.']
   ],
-  groups:[[],['<think>','Plan'],['todo_write','Tool result'],[]]},
+  groups:[[],['<think>','Plan'],['Create subgoals','Tool result'],[]]},
  {decision:'Think',from:0,to:40,times:[3.1,2.85,3,3],
-  op:'todo_patch',list:episodeData.drawer.after,
-  captions:['The bowl is still there.','Think to check the plan.','Reopen the grasp.','Move toward the bowl.'],
+  op:'Update subgoals',list:episodeData.drawer.after,
+  captions:['The bowl is still on the table.','Check the plan against the image.','Return to grasping.','Move toward the bowl.'],
   notes:[
    ['Spot the mismatch.','We marked the grasp complete on purpose. The bowl is still on the table.'],
    ['Check the image.','The agent notices the missed grasp and suggests moving forward.'],
-   ['Repair the list.','The agent reopens “Grasp bowl” and puts placement back on hold.'],
+   ['Correct the plan.','The agent makes “Grasp bowl” active again and puts “Place in drawer” on hold.'],
    ['Move forward.','The model appends the tool result to its cache and generates motion in the same turn.']
   ],
-  groups:[[],['<think>','Move forward'],['todo_patch','Tool result'],['<|box_start|>','q₁ … q₂₅','Motion']]},
+  groups:[[],['<think>','Move forward'],['Update subgoals','Tool result'],['<|box_start|>','q₁ … q₂₅','Motion']]},
  {decision:'Fast',from:40,to:104,times:[2.15,2.5,2.3,3.95],
   op:'Read subgoals',list:episodeData.drawer.after,
   captions:['The gripper is open.','Fast goes straight to action.','Keep the grasp active.','Grip and lift the bowl.'],
@@ -489,25 +489,25 @@ const steps=[
   ],
   groups:[[],['<|box_start|>'],[],['q₁ … q₂₅','Motion']]},
  {decision:'Think',from:104,to:176,times:[2.3,2.35,2.6,4.35],
-  op:'todo_patch',list:['done','current','pending'],
-  captions:['The bowl is in hand.','Think to verify the lift.','Start placement.','Lower the bowl inside.'],
+  op:'Update subgoals',list:['done','current','pending'],
+  captions:['The bowl is in hand.','Think to verify the lift.','Move on to placement.','Lower the bowl inside.'],
   notes:[
    ['Check the grip.','The gripper has lifted the bowl. Grasping is still marked active.'],
    ['Recognize progress.','The agent chooses Think mode to check whether the grasp succeeded.'],
    ['Advance the plan.','The agent marks the grasp complete and activates placement.'],
    ['Place the bowl.','The arm carries the bowl into the open drawer and releases it.']
   ],
-  groups:[[],['<think>','Check lift'],['todo_patch','Tool result'],['<|box_start|>','q₁ … q₂₅','Motion']]},
+  groups:[[],['<think>','Check lift'],['Update subgoals','Tool result'],['<|box_start|>','q₁ … q₂₅','Motion']]},
  {decision:'Think',from:176,to:230,times:[2.2,2.4,2.5,3.55],
-  op:'todo_patch',list:['done','done','current'],
-  captions:['The bowl is inside.','Think to check placement.','Activate the last goal.','Push the drawer shut.'],
+  op:'Update subgoals',list:['done','done','current'],
+  captions:['The bowl is inside.','Think to check placement.','Move on to closing the drawer.','Push the drawer shut.'],
   notes:[
    ['Inspect the drawer.','The bowl is inside. The drawer is still open.'],
    ['Check placement.','The agent checks that it can safely close the drawer.'],
    ['Switch targets.','Placement is complete. The next target is the drawer.'],
    ['Close the drawer.','The arm pushes the drawer shut. The simulator confirmed success for this episode.']
   ],
-  groups:[[],['<think>','Check placement'],['todo_patch','Tool result'],['<|box_start|>','q₁ … q₂₅','Motion']]}
+  groups:[[],['<think>','Check placement'],['Update subgoals','Tool result'],['<|box_start|>','q₁ … q₂₅','Motion']]}
 ];
 const walk=$('#walk'),walkClip=$('#flow-clip'),fx=$('#flow-image'),tog=$('#walk-toggle'),ways=$$('[data-way]');
 const flowNodes=$$('.flow-node',walk),walkBeats=$$('[data-beat-select]',walk),walkStream=$('#walk-stream');
@@ -519,7 +519,8 @@ const walkPlayable=()=>running&&walkVisible&&!modal.open&&!document.hidden;
 const walkIndex=()=>way*flowNodes.length+beat;
 const walkDuration=()=>steps[way].times[beat];
 const walkEnded=()=>walkIndex()===walkEnd&&walkTime>=walkDuration();
-const tokenClass=token=>token.startsWith('q₁')||token.startsWith('<|')?'act':token.includes('todo')||token==='Tool result'?'tool':token==='Motion'?'motion':'text';
+const toolLabels=new Set(['Create subgoals','Update subgoals','Reopen subgoal','Tool result']);
+const tokenClass=token=>token.startsWith('q₁')||token.startsWith('<|')?'act':toolLabels.has(token)?'tool':token==='Motion'?'motion':'text';
 function walkIcon(){
  const label=running?'Pause':walkEnded()?'Replay':'Play';
  if(tog.dataset.label!==label){
@@ -770,10 +771,10 @@ controls.forEach(ctrl=>ctrl.oninput=()=>{
 });
 $('#reset-coeffs').onclick=()=>setPreset('lift');redraw();
 const phaseData=[
- ['Empty list','todo_write','Reach for the bowl','At the start, pair the original motion with a turn that writes an ordered plan.'],
+ ['Empty list','Create subgoals','Reach for the bowl','At the start, pair the original motion with a turn that creates an ordered list of subgoals.'],
  ['Grasp in progress','<|box_start|>','Keep approaching','During a smooth approach the first output is the action marker. There is no text target before it.'],
- ['Grasp in progress','todo_patch','Carry to drawer','As the bowl lifts, mark the grasp complete and activate placement. Keep the recorded motion for the next 0.40 seconds.'],
- ['Placement in progress','todo_patch','Reach for handle','After release, finish the placement step and turn attention to the drawer.'],
+ ['Grasp in progress','Update subgoals','Carry to drawer','As the bowl lifts, mark the grasp complete and activate placement. Keep the recorded motion for the next 0.40 seconds.'],
+ ['Placement in progress','Update subgoals','Reach for handle','After release, mark placement complete and make closing the drawer the next subgoal.'],
  ['Closure in progress','<|box_start|>','Push drawer shut','Inside the final movement, supervise another direct chunk from the recorded trajectory.']
 ];
 choose('phase',key=>{
@@ -814,11 +815,23 @@ const twoDigits=n=>String(n).padStart(2,'0');
 const tracePanel=$('#live-call'),jumpStrip=$('#think-stops'),turnCards=$('#trace-cards');
 const actionDots=$('#command-strip');
 let traceKey='',lastDot=-1;
+function recordedCall(tool){
+ return tool.name+'('+JSON.stringify(tool.arguments)+')';
+}
 function toolText(d,decision,received=true){
  const tool=decision.tool;
  if(tool.name==='query_sensor')return 'query_sensor("stove")'+(received?' → '+d.temp+'°C':'');
- if(tool.name==='todo_write')return 'todo_write(['+tool.steps.map(label=>'"'+label+'"').join(', ')+'])';
- return tool.name+'('+JSON.stringify(tool.arguments)+')';
+ // The recorded repair keeps its function name and arguments. For examples,
+ // describe the effect of the operation in the same words as the walkthrough.
+ if(decision.source==='Example'){
+  if(tool.name==='todo_write')return 'Create subgoals · '+tool.steps.join(' → ');
+  if(tool.name==='todo_patch'){
+   if(tool.arguments.reopen?.length)return 'Reopen subgoal · '+decision.label;
+   if(tool.arguments.in_progress==='3')return 'Update subgoals · Placement complete → Close drawer';
+   return 'Update subgoals · Grasp complete → '+(d.destination?'Place on '+d.destination:'Place bowl');
+  }
+ }
+ return recordedCall(tool);
 }
 function jumpToCall(n,show=false){
  video.pause();

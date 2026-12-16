@@ -1,0 +1,4 @@
+title: Unified-RUA
+lang: en
+plugins:
+  - jekyll-github-metadata

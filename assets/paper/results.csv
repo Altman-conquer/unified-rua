@@ -1,0 +1,88 @@
+﻿evaluation,method_or_condition,metric,value,unit,sample_count,manuscript
+LIBERO,Spatial,success,97.8,%,500,Sec. 4.2
+LIBERO,Object,success,97.4,%,500,Sec. 4.2
+LIBERO,Goal,success,94.8,%,500,Sec. 4.2
+LIBERO,LIBERO-10,success,91.6,%,500,Sec. 4.2
+LIBERO,Unified-RUA-4B,success,95.4,%,2000,Table 1
+Latency,Unified-RUA-4B,mean,204.2,ms/chunk,,Table 1 and Sec. 4.2
+LIBERO,Fast-RUA-27B,success,88.8,%,,Table 1
+Latency,Fast-RUA-27B,mean,6150.2,ms/call,,Table 1 and Sec. 4.2
+LIBERO,EASG-0.8B,success,83.3,%,,Table 1
+LIBERO,GPT-6 Astra,success,80.6,%,,Table 1
+Latency,GPT-6 Astra,mean,18560,ms/call,,Table 1 and Sec. 4.2
+LIBERO,PEAR-27B,success,74.4,%,,Table 1
+Latency,PEAR-27B,mean,197663.2,ms/call,,Table 1 and Sec. 4.2
+LIBERO,CaPtain-4B,success,73.8,%,,Table 1
+Latency,CaPtain-4B,mean,4043.3,ms/call,,Table 1 and Sec. 4.2
+LIBERO,Fast-RUA-4B,success,72.5,%,,Table 1
+Latency,Fast-RUA-4B,mean,1248.3,ms/call,,Table 1 and Sec. 4.2
+Sensor sorting,Unified-RUA-4B,no limit,85.0,%,20,Table 2
+Sensor sorting,Unified-RUA-4B,within 15 s,85.0,%,20,Table 2
+Sensor sorting,Unified-RUA-4B,median episode,10.5,s,20,Table 2
+Dialogue and placement,Unified-RUA-4B,no limit,90.5,%,42,Table 2
+Dialogue and placement,Unified-RUA-4B,within 15 s,85.7,%,42,Table 2
+Dialogue and placement,Unified-RUA-4B,median episode,10.2,s,42,Table 2
+Sensor sorting,Fast-RUA-4B,no limit,0.0,%,20,Table 2
+Sensor sorting,Fast-RUA-4B,within 15 s,0.0,%,20,Table 2
+Sensor sorting,Fast-RUA-4B,median episode,17.9,s,20,Table 2
+Dialogue and placement,Fast-RUA-4B,no limit,78.6,%,42,Table 2
+Dialogue and placement,Fast-RUA-4B,within 15 s,23.8,%,42,Table 2
+Dialogue and placement,Fast-RUA-4B,median episode,16.4,s,42,Table 2
+Sensor sorting,Fast-RUA-27B,no limit,0.0,%,20,Table 2
+Sensor sorting,Fast-RUA-27B,within 15 s,0.0,%,20,Table 2
+Sensor sorting,Fast-RUA-27B,median episode,78.3,s,20,Table 2
+Dialogue and placement,Fast-RUA-27B,no limit,100.0,%,42,Table 2
+Dialogue and placement,Fast-RUA-27B,within 15 s,0.0,%,42,Table 2
+Dialogue and placement,Fast-RUA-27B,median episode,44.4,s,42,Table 2
+Sensor sorting,CaPtain-4B,no limit,70.0,%,20,Table 2
+Sensor sorting,CaPtain-4B,within 15 s,0.0,%,20,Table 2
+Sensor sorting,CaPtain-4B,median episode,105.5,s,20,Table 2
+Dialogue and placement,CaPtain-4B,no limit,81.0,%,42,Table 2
+Dialogue and placement,CaPtain-4B,within 15 s,0.0,%,42,Table 2
+Dialogue and placement,CaPtain-4B,median episode,93.9,s,42,Table 2
+Sensor sorting,PEAR-27B,no limit,80.0,%,20,Table 2
+Sensor sorting,PEAR-27B,within 15 s,0.0,%,20,Table 2
+Sensor sorting,PEAR-27B,median episode,422.6,s,20,Table 2
+Dialogue and placement,PEAR-27B,no limit,40.5,%,42,Table 2
+Dialogue and placement,PEAR-27B,within 15 s,0.0,%,42,Table 2
+Dialogue and placement,PEAR-27B,median episode,542.1,s,42,Table 2
+Unseen scenes,Yellow bowl to Plate,no limit,6,successes,6,Table 6
+Unseen scenes,White bowl to Cabinet top,no limit,6,successes,6,Table 6
+Unseen scenes,White mug to Plate,no limit,6,successes,6,Table 6
+Unseen scenes,Soup can to Basket,no limit,5,successes,6,Table 6
+Unseen scenes,White bowl to Stove,no limit,6,successes,6,Table 6
+Unseen scenes,Dressing to Basket,no limit,5,successes,6,Table 6
+Unseen scenes,Macaroni to Basket,no limit,4,successes,6,Table 6
+Sensor sorting,24 C,no limit,9,successes,10,Table 6
+Sensor sorting,185 C,no limit,8,successes,10,Table 6
+VQA and tools,CV-Bench,base accuracy,87.2,%,2638,Table 5
+VQA and tools,CV-Bench,Unified-RUA accuracy,87.3,%,2638,Table 5
+VQA and tools,MMMU,base accuracy,52.3,%,900,Table 5
+VQA and tools,MMMU,Unified-RUA accuracy,49.7,%,900,Table 5
+VQA and tools,RealWorldQA,base accuracy,70.6,%,765,Table 5
+VQA and tools,RealWorldQA,Unified-RUA accuracy,69.9,%,765,Table 5
+VQA and tools,ERQA,base accuracy,42.0,%,400,Table 5
+VQA and tools,ERQA,Unified-RUA accuracy,44.0,%,400,Table 5
+VQA and tools,Where2Place,base accuracy,74.0,%,100,Table 5
+VQA and tools,Where2Place,Unified-RUA accuracy,66.0,%,100,Table 5
+VQA and tools,Spatial-VQA,base accuracy,68.0,%,100,Table 5
+VQA and tools,Spatial-VQA,Unified-RUA accuracy,92.0,%,100,Table 5
+VQA and tools,Tool-Eval-30,base accuracy,93.3,%,30,Table 5
+VQA and tools,Tool-Eval-30,Unified-RUA accuracy,96.7,%,30,Table 5
+Routing,Direct only,LIBERO success,94.8,%,2000,Table 4 and Sec. 4.4
+Routing,First-token routing,LIBERO success,95.4,%,2000,Table 4 and Sec. 4.4
+Routing,Direct only,Self-correction,0,%,40,Table 4 and Sec. 4.4
+Routing,First-token routing,Self-correction,95,%,40,Table 4 and Sec. 4.4
+Routing,Direct only,Sensor calls,0,%,20,Table 4 and Sec. 4.4
+Routing,First-token routing,Sensor calls,100,%,20,Table 4 and Sec. 4.4
+Trajectory,DCT-II,first-step error,0.9,mm,,Table 3
+Trajectory,DCT-II,all-step MAE,0.96,mm,,Table 3
+Trajectory,Legendre,first-step error,0.43,mm,,Table 3
+Trajectory,Legendre,all-step MAE,0.71,mm,,Table 3
+Interface,AR tokens,median decode latency,252.7,ms,,Table 3
+Interface,External MLP,median decode latency,66.7,ms,,Table 3
+Interface,Insulated sub-vocabulary,median decode latency,72.6,ms,,Table 3
+RoboTwin,Unified-RUA-4B,TCP MAE,6.71,mm,2000,Sec. 4.2
+RoboTwin,Unified-RUA-4B,Rotation MAE,1.8,degrees,2000,Sec. 4.2
+RoboTwin,Unified-RUA-4B,Gripper accuracy,98.7,%,2000,Sec. 4.2
+RoboTwin,Unified-RUA-4B,Anomaly rollback,100,%,100,Sec. 4.2

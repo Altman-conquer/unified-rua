@@ -1,0 +1,1188 @@
+---
+layout: null
+---
+{% assign origin = site.github.url | replace_first: 'http://', 'https://' %}{% assign tail = origin | slice: -1, 1 %}{% if tail == '/' %}{% assign length = origin | size | minus: 1 %}{% assign origin = origin | slice: 0, length %}{% endif %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Unified-RUA — Multimodal Reasoning and Continuous Robot Control</title>
+  <meta name="description" content="One 4B vision-language model answers questions, calls tools and generates continuous robot trajectories. Explore paired simulations, results and the Unified-RUA paper.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Unified-RUA">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Unified-RUA · One model for reasoning, tools and motion">
+  <meta property="og:description" content="One 4B vision-language model answers questions, calls tools and generates continuous robot trajectories. Explore paired simulations, results and the Unified-RUA paper.">
+  <meta property="og:image" content="{{ origin }}/assets/social.jpg">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Unified-RUA. Concept illustration of a robotic arm and a motion trajectory.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{{ origin }}/assets/social.jpg">
+  <meta name="citation_title" content="Unified-RUA: Unifying Multimodal Reasoning and Continuous Trajectory Generation in a Robot-Use Agent">
+  <meta name="citation_author" content="Dijia Zhan">
+  <meta name="citation_author" content="Zhuo Li">
+  <meta name="citation_author" content="Songhua Yang">
+  <meta name="citation_author" content="Xuemiao Xu">
+  <meta name="citation_author" content="Jie Tang">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_pdf_url" content="{{ origin }}/assets/paper/Unified-RUA.pdf">
+  <link rel="canonical" href="{{ origin }}/">
+  <meta property="og:url" content="{{ origin }}/">
+  <meta name="twitter:title" content="Unified-RUA · One model for reasoning, tools and motion">
+  <meta name="twitter:description" content="One 4B vision-language model answers questions, calls tools and generates continuous robot trajectories. Explore paired simulations, results and the Unified-RUA paper.">
+  <meta name="twitter:image:alt" content="Unified-RUA. Concept illustration of a robotic arm and a motion trajectory.">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/arm.webp" as="image">
+  <link rel="stylesheet" href="assets/site.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","url":"{{ origin }}/","mainEntityOfPage":"{{ origin }}/","name":"Unified-RUA: Unifying Multimodal Reasoning and Continuous Trajectory Generation in a Robot-Use Agent","headline":"Unified-RUA: Unifying Multimodal Reasoning and Continuous Trajectory Generation in a Robot-Use Agent","description":"One 4B vision-language model answers questions, calls tools and generates continuous robot trajectories. Explore paired simulations, results and the Unified-RUA paper.","inLanguage":"en","author":[{"@type":"Person","name":"Dijia Zhan"},{"@type":"Person","name":"Zhuo Li"},{"@type":"Person","name":"Songhua Yang"},{"@type":"Person","name":"Xuemiao Xu"},{"@type":"Person","name":"Jie Tang"}],"image":"{{ origin }}/assets/social.jpg","encoding":{"@type":"MediaObject","contentUrl":"{{ origin }}/assets/paper/Unified-RUA.pdf","encodingFormat":"application/pdf"}}</script>
+  <script src="assets/site.js" defer></script>
+  <script src="assets/qrcode.js" defer></script>
+</head>{% raw %}
+<body data-root="">
+<a class="skip" href="#main">Skip to research</a>
+<header class="topbar">
+  <div class="wrap mast">
+    <a class="brand" href="#overview" aria-label="Unified-RUA home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 42" fill="none">
+<g stroke-linecap="round" stroke-width="4.1">
+<path stroke="#A21C34" d="M5 9v12.5a15.8 15.8 0 0 0 31.6 0V18"/>
+<path stroke="#A21C34" d="M11.5 6v15.5a9.3 9.3 0 1 0 18.6 0V9"/>
+<path stroke="#006D78" d="M18 10v11.5a2.8 2.8 0 0 0 5.6 0V14"/></g>
+<circle cx="36.6" cy="10.5" r="2.7" fill="#006D78"/></svg><span>Unified-RUA</span></a>
+    <nav id="nav" aria-label="Main navigation">
+<a href="#overview" aria-current="location">Overview</a><a href="#demos" >Demos</a><a href="#how-it-works" >How it works</a><a href="#method" >Method</a><a href="#synthesis" >Data synthesis</a><a href="#results" >Results</a><a href="#citation" >Citation</a>    </nav>
+    <div class="utilities">
+      <a class="textlink header-paper" target="_blank" rel="noopener" href="assets/paper/Unified-RUA.pdf">Paper<svg class="ic i-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <button type="button" class="share" data-do="share"><svg class="ic i-share" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V2m-5 5 5-5 5 5 M5 10H3.6v10.5h16.8V10H19"/></svg>Share</button>
+      <button id="burger" class="menu" aria-controls="nav" aria-expanded="false" aria-label="Navigation"><svg class="ic i-menu" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="ic i-exit" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+    </div>
+  </div>
+  <span class="reading-progress" aria-hidden="true" id="progress"></span>
+</header>
+<main id="main">
+  <section class="hero wrap" id="overview" aria-labelledby="title">
+    <div class="visual"><img src="assets/arm.webp" width="1536" height="1024" fetchpriority="high" alt="Concept illustration of a robot gripper holding a red cube along a crimson and teal path."></div>
+    <div class="intro">
+      <div class="eyebrow hero-kicker"><i></i>Robot learning <span>/</span> Preprint 2026</div>
+      <h1 id="title">Unified-<em>RUA</em></h1>
+      <p class="subtitle">Unifying Multimodal Reasoning and Continuous Trajectory Generation in a Robot-Use Agent</p>
+      <div class="people">
+        <p class="authors"><span>Dijia Zhan<sup>1*</sup></span> <span>Zhuo Li<sup>2*</sup></span> <span>Songhua Yang<sup>3*</sup></span> <span>Xuemiao Xu<sup>1†</sup></span> <span>Jie Tang<sup>1†</sup></span></p>
+        <p class="institutions"><span><sup>1</sup>South China University of Technology</span> <span><sup>2</sup>The Chinese University of Hong Kong</span> <span><sup>3</sup>Wuhan University</span></p>
+        <p class="credits"><span>* Equal contribution</span><span>† Corresponding authors</span></p>
+      </div>
+      <div class="actions">
+        <a href="assets/paper/Unified-RUA.pdf" class="btn primary" target="_blank" rel="noopener"><svg class="ic i-file" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.8h8l5 5V20a1.2 1.2 0 0 1-1.2 1.2H6A1.2 1.2 0 0 1 4.8 20V4A1.2 1.2 0 0 1 6 2.8Z M14 3v5h5M8.6 12h6.8m-6.8 4h5"/></svg>Read paper</a>
+        <a href="assets/overview.mp4" data-do="film" class="btn secondary"><svg class="ic i-play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.7a1.25 1.25 0 0 1 1.9-1.1l12.4 7.3a1.24 1.24 0 0 1 0 2.2L7.9 20.4A1.25 1.25 0 0 1 6 19.3Z"/></svg>Watch 30s</a>
+        <a class="quiet" href="#how-it-works">How it works <svg class="ic i-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
+      </div>
+    </div>
+  </section>
+  <section class="wrap rail-section" id="demos" aria-labelledby="demos-title">
+    <div class="rail-heading">
+      <div><h2 id="demos-title">In action</h2><span class="sim-label"><i></i>Simulation</span></div>
+      <div class="rail-tools">
+        <button class="all" data-do="all" aria-expanded="false" aria-controls="rail"><span>View all 13</span><svg class="ic i-grid" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></button>
+        <button type="button" id="auto" class="circle" aria-label="Pause previews"><svg class="ic i-pause" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="3.3" d="M8 5v14m8-14v14"/></svg><svg class="ic i-play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.7a1.25 1.25 0 0 1 1.9-1.1l12.4 7.3a1.24 1.24 0 0 1 0 2.2L7.9 20.4A1.25 1.25 0 0 1 6 19.3Z"/></svg></button>
+        <button type="button" class="circle " data-do="prev" aria-label="Previous demos" title="Previous demos"><svg class="ic i-left" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+        <button type="button" class="circle " data-do="next" aria-label="Next demos" title="Next demos"><svg class="ic i-right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <div class="rail-filter" role="group" aria-label="Filter simulation replays">
+      <button data-filter="all" aria-pressed="true">All tasks</button>
+      <button data-filter="tools" aria-pressed="false">Tool use</button>
+      <button data-filter="dialogue" aria-pressed="false">Dialogue &amp; action</button>
+      <button data-filter="repair" aria-pressed="false">Self-correction</button>
+      <button data-filter="two" aria-pressed="false">RoboTwin</button>
+      <button data-filter="limit" aria-pressed="false">Failure case</button>
+    </div>
+    <div id="tool-task" hidden>
+      <strong>Shared instruction</strong>
+      <p>Read the stove temperature with query_sensor. If the temperature is below 60 Celsius, put the bowl on the stove. Otherwise put the bowl on the plate. Briefly say which surface you chose, then act.</p>
+      <button type="button" class="textlink" data-do="compareClips"><svg class="ic i-play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.7a1.25 1.25 0 0 1 1.9-1.1l12.4 7.3a1.24 1.24 0 0 1 0 2.2L7.9 20.4A1.25 1.25 0 0 1 6 19.3Z"/></svg> Play together</button>
+    </div>
+    <div class="rail" id="rail" data-count="13" data-scope="all" aria-label="Recorded simulation clips">
+      <a class="scene" id="demo-cool" data-cue="cool" data-group="tools" href="assets/media/cool.mp4" data-sim="MuJoCo · 20 Hz" data-story="A temperature reading of 24°C sends the bowl to the stove." data-request="Read the stove temperature with query_sensor. If the temperature is below 60 Celsius, put the bowl on the stove. Otherwise put the bowl on the plate. Briefly say which surface you chose, then act." data-reply="The stove is cool. I will use the stove.">
+        <div class="scene-pic">
+          <img src="assets/media/cool.jpg" alt="" loading="eager" width="512" height="512">
+          <video loop muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+          <span class="clip-type">MuJoCo · 20 Hz</span>
+          <span class="scene-time">6.4 s</span><span class="scene-play"><svg class="ic i-play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.7a1.25 1.25 0 0 1 1.9-1.1l12.4 7.3a1.24 1.24 0 0 1 0 2.2L7.9 20.4A1.25 1.25 0 0 1 6 19.3Z"/></svg></span>
+          <span class="scene-inspect" aria-hidden="true"><img src="assets/media/cool-final.webp" alt="" loading="lazy"><b>Final frame</b></span>
+        </div>
+        <div class="scene-caption"><span>Sensor-guided sorting</span><svg class="ic i-expand" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6m12-6h6v6M9 21H3v-6m12 6h6v-6"/></svg></div>
+        <p class="deck">Check the temperature. Put the bowl on the stove below 60°C, or on the plate otherwise.</p>
+        <div class="scene-evidence">
+          <span class="evidence-kind">query_sensor(&#34;stove&#34;) → 24°C</span>
+<p>“The stove is cool. I will use the stove.”</p>
+        </div>
+        <div class="scene-outcome pass">
+          <div class="scene-end"><img src="assets/media/cool-final.webp" alt="Final frame" width="84" height="78" loading="eager"><span aria-hidden="true">Final frame</span></div>
+          <div class="outcome-text"><span class="scene-status"><svg class="ic i-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Success</span>
+          <b>Bowl on stove</b><small>127 steps · 12.96 s total</small></div>
+        </div>
+      </a>
+      <a class="scene" id="demo-bottle" data-cue="bottle" data-group="dialogue" href="assets/media/bottle.mp4" data-sim="MuJoCo · 20 Hz" data-story="The gripper reaches between distractors, picks up the dressing bottle and places it in the basket." data-request="Briefly confirm what you will do, then pick up the salad dressing and place it in the basket." data-reply="Understood. I will proceed.">
+        <div class="scene-pic">
+          <img src="assets/media/bottle.jpg" alt="" loading="eager" width="512" height="512">
+          <video loop muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+          <span class="clip-type">MuJoCo · 20 Hz</span>
+          <span class="scene-time">6.4 s</span><span class="scene-play"><svg class="ic i-play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.7a1.25 1.25 0 0 1 1.9-1.1l12.4 7.3a1.24 1.24 0 0 1 0 2.2L7.9 20.4A1.25 1.25 0 0 1 6 19.3Z"/></svg></span>
+          <span class="scene-inspect" aria-hidden="true"><img src="assets/media/bottle-final.webp" alt="" loading="lazy"><b>Final frame</b></span>
+        </div>
+        <div class="scene-caption"><span>Picking in clutter</span><svg class="ic i-expand" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6m12-6h6v6M9 21H3v-6m12 6h6v-6"/></svg></div>
+        <p class="deck">Confirm the task, then pick out the salad dressing and put it in the basket.</p>
+        <div class="scene-evidence">
+          <span class="evidence-kind">Model reply</span>
+<p>“Understood. I will proceed.”</p>
+        </div>
+        <div class="scene-outcome pass">
+          <div class="scene-end"><img src="assets/media/bottle-final.webp" alt="Final frame" width="84" height="78" loading="eager"><span aria-hidden="true">Final frame</span></div>
+          <div class="outcome-text"><span class="scene-status"><svg class="ic i-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Success</span>
+          <b>Dressing in basket</b><small>127 steps · 10.26 s total</small></div>
+        </div>
+      </a>
+      <a class="scene" id="demo-lift" data-cue="lift" data-group="two" href="assets/media/lift.mp4" data-sim="RoboTwin 2.0 · 30 Hz" data-story="The left gripper closes around the bottle, lifts it off the table and tilts the neck upward." data-request="Lift the plastic soda bottle from the table using the left arm." data-reply="">
+        <div class="scene-pic">
+          <img src="assets/media/lift.jpg" alt="" loading="eager" width="512" height="512">
+          <video loop muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+          <span class="clip-type">RoboTwin 2.0 · 30 Hz</span>
+          <span class="scene-time">2.9 s</span><span class="scene-play"><svg class="ic i-play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.7a1.25 1.25 0 0 1 1.9-1.1l12.4 7.3a1.24 1.24 0 0 1 0 2.2L7.9 20.4A1.25 1.25 0 0 1 6 19.3Z"/></svg></span>
+          <span class="scene-inspect" aria-hidden="true"><img src="assets/media/lift-final.webp" alt="" loading="lazy"><b>Final frame</b></span>
+        </div>
+        <div class="scene-caption"><span>Lifting a soda bottle</span><svg class="ic i-expand" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6m12-6h6v6M9 21H3v-6m12 6h6v-6"/></svg></div>
+        <p class="deck">Use the left arm to lift the plastic soda bottle from the table.</p>
+        <div class="scene-evidence">
+          <span class="evidence-kind">Robot motion</span>
+<p>The gripper closes around the bottle and lifts it clear of the table.</p>        </div>
+        <div class="scene-outcome pass">
+          <div class="scene-end"><img src="assets/media/lift-final.webp" alt="Final frame" width="84" height="78" loading="eager"><span aria-hidden="true">Final frame</span></div>
+          <div class="outcome-text"><span class="scene-status"><svg class="ic i-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Success</span>
+          <b>Bottle lifted</b><small>68 steps · 30 Hz</small></div>
+        </div>
+      </a>
+      <a class="scene" id="demo-drawer" data-cue="drawer" data-group="repair" href="assets/media/drawer.mp4" data-sim="LIBERO-10 · 20 Hz" data-story="We marked the grasp as complete even though the bowl was still on the table. The agent reopens that step, places the bowl in the drawer and closes it." data-request="put the black bowl in the bottom drawer of the cabinet and close it" data-reply="">
+        <div class="scene-pic">
+          <img src="assets/media/drawer.jpg" alt="" loading="eager" width="512" height="512">
+          <video loop muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+          <span class="clip-type">LIBERO-10 · 20 Hz</span>
+          <span class="scene-time">11.6 s</span><span class="scene-play"><svg class="ic i-play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.7a1.25 1.25 0 0 1 1.9-1.1l12.4 7.3a1.24 1.24 0 0 1 0 2.2L7.9 20.4A1.25 1.25 0 0 1 6 19.3Z"/></svg></span>
+          <span class="scene-inspect" aria-hidden="true"><img src="assets/media/drawer-final.webp" alt="" loading="lazy"><b>Final frame</b></span>
+        </div>
+        <div class="scene-caption"><span>Correcting a stale plan</span><svg class="ic i-expand" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6m12-6h6v6M9 21H3v-6m12 6h6v-6"/></svg></div>
+        <p class="deck">Put the bowl in the bottom drawer and close it. The plan says the grasp is already done.</p>
+        <div class="scene-evidence">
+          <span class="evidence-kind">todo_patch · Reopen step 1</span>
+<code>&lt;think&gt;not done yet; forward.&lt;/think&gt;</code>
+        </div>
+        <div class="scene-outcome pass">
+          <div class="scene-end"><img src="assets/media/drawer-final.webp" alt="Final frame" width="84" height="78" loading="eager"><span aria-hidden="true">Final frame</span></div>
+          <div class="outcome-text"><span class="scene-status"><svg class="ic i-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Success</span>
+          <b>Bowl inside, drawer closed</b><small>230 steps · 16.56 s total</small></div>
+        </div>
+      </a>
+      <a class="scene" id="demo-hot" data-cue="hot" data-group="tools" href="assets/media/hot.mp4" data-sim="MuJoCo · 20 Hz" data-story="A reading of 185°C sends the bowl to the plate. This trial starts from the same scene as the cool trial." data-request="Read the stove temperature with query_sensor. If the temperature is below 60 Celsius, put the bowl on the stove. Otherwise put the bowl on the plate. Briefly say which surface you chose, then act." data-reply="The stove is hot. I will use the plate.">
+        <div class="scene-pic">
+          <img src="assets/media/hot.jpg" alt="" loading="lazy" width="512" height="512">
+          <video loop muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+          <span class="clip-type">MuJoCo · 20 Hz</span>
+          <span class="scene-time">5.4 s</span><span class="scene-play"><svg class="ic i-play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.7a1.25 1.25 0 0 1 1.9-1.1l12.4 7.3a1.24 1.24 0 0 1 0 2.2L7.9 20.4A1.25 1.25 0 0 1 6 19.3Z"/></svg></span>
+          <span class="scene-inspect" aria-hidden="true"><img src="assets/media/hot-final.webp" alt="" loading="lazy"><b>Final frame</b></span>
+        </div>
+        <div class="scene-caption"><span>Changing destination</span><svg class="ic i-expand" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6m12-6h6v6M9 21H3v-6m12 6h6v-6"/></svg></div>
+        <p class="deck">Check the temperature. Put the bowl on the stove below 60°C, or on the plate otherwise.</p>
+        <div class="scene-evidence">
+          <span class="evidence-kind">query_sensor(&#34;stove&#34;) → 185°C</span>
+<p>“The stove is hot. I will use the plate.”</p>
+        </div>
+        <div class="scene-outcome pass">
+          <div class="scene-end"><img src="assets/media/hot-final.webp" alt="Final frame" width="84" height="78" loading="lazy"><span aria-hidden="true">Final frame</span></div>
+          <div class="outcome-text"><span class="scene-status"><svg class="ic i-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Success</span>
+          <b>Bowl on plate</b><small>107 steps · 9.88 s total</small></div>
+        </div>
+      </a>
+      <a class="scene" id="demo-mug" data-cue="mug" data-group="dialogue" href="assets/media/mug.mp4" data-sim="MuJoCo · 20 Hz" data-story="The agent selects the requested mug from two cups and sets it down on the plate." data-request="Briefly confirm what you will do, then pick up the white mug and place it on the plate." data-reply="Understood. I will proceed.">
+        <div class="scene-pic">
+          <img src="assets/media/mug.jpg" alt="" loading="lazy" width="512" height="512">
+          <video loop muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+          <span class="clip-type">MuJoCo · 20 Hz</span>
+          <span class="scene-time">7.3 s</span><span class="scene-play"><svg class="ic i-play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.7a1.25 1.25 0 0 1 1.9-1.1l12.4 7.3a1.24 1.24 0 0 1 0 2.2L7.9 20.4A1.25 1.25 0 0 1 6 19.3Z"/></svg></span>
+          <span class="scene-inspect" aria-hidden="true"><img src="assets/media/mug-final.webp" alt="" loading="lazy"><b>Final frame</b></span>
+        </div>
+        <div class="scene-caption"><span>Choosing the mug</span><svg class="ic i-expand" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6m12-6h6v6M9 21H3v-6m12 6h6v-6"/></svg></div>
+        <p class="deck">Confirm the task, then pick the white mug from two cups and put it on the plate.</p>
+        <div class="scene-evidence">
+          <span class="evidence-kind">Model reply</span>
+<p>“Understood. I will proceed.”</p>
+        </div>
+        <div class="scene-outcome pass">
+          <div class="scene-end"><img src="assets/media/mug-final.webp" alt="Final frame" width="84" height="78" loading="lazy"><span aria-hidden="true">Final frame</span></div>
+          <div class="outcome-text"><span class="scene-status"><svg class="ic i-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Success</span>
+          <b>White mug on plate</b><small>146 steps · 11.73 s total</small></div>
+        </div>
+      </a>
+      <a class="scene" id="demo-macaroni" data-cue="macaroni" data-group="dialogue" href="assets/media/macaroni.mp4" data-sim="MuJoCo · 20 Hz" data-story="The box is turned 90° relative to its usual pose. The agent carries it to the basket in this trial." data-request="Briefly confirm what you will do, then pick up the macaroni box and place it in the basket." data-reply="Understood. I will proceed.">
+        <div class="scene-pic">
+          <img src="assets/media/macaroni.jpg" alt="" loading="lazy" width="512" height="512">
+          <video loop muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+          <span class="clip-type">MuJoCo · 20 Hz</span>
+          <span class="scene-time">5.8 s</span><span class="scene-play"><svg class="ic i-play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.7a1.25 1.25 0 0 1 1.9-1.1l12.4 7.3a1.24 1.24 0 0 1 0 2.2L7.9 20.4A1.25 1.25 0 0 1 6 19.3Z"/></svg></span>
+          <span class="scene-inspect" aria-hidden="true"><img src="assets/media/macaroni-final.webp" alt="" loading="lazy"><b>Final frame</b></span>
+        </div>
+        <div class="scene-caption"><span>Grasping a rotated box</span><svg class="ic i-expand" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6m12-6h6v6M9 21H3v-6m12 6h6v-6"/></svg></div>
+        <p class="deck">Confirm the task, then move the macaroni box to the basket. The box is rotated 90°.</p>
+        <div class="scene-evidence">
+          <span class="evidence-kind">Model reply</span>
+<p>“Understood. I will proceed.”</p>
+        </div>
+        <div class="scene-outcome pass">
+          <div class="scene-end"><img src="assets/media/macaroni-final.webp" alt="Final frame" width="84" height="78" loading="lazy"><span aria-hidden="true">Final frame</span></div>
+          <div class="outcome-text"><span class="scene-status"><svg class="ic i-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Success</span>
+          <b>Macaroni in basket</b><small>114 steps · 9.57 s total</small></div>
+        </div>
+      </a>
+      <a class="scene" id="demo-mallet" data-cue="mallet" data-group="two" href="assets/media/mallet.mp4" data-sim="RoboTwin 2.0 · 30 Hz" data-story="The arm picks up the hammer by its handle and brings the head down onto the red block." data-request="Use the hammer with claw and smooth head to strike the block" data-reply="">
+        <div class="scene-pic">
+          <img src="assets/media/mallet.jpg" alt="" loading="lazy" width="512" height="512">
+          <video loop muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+          <span class="clip-type">RoboTwin 2.0 · 30 Hz</span>
+          <span class="scene-time">4.3 s</span><span class="scene-play"><svg class="ic i-play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.7a1.25 1.25 0 0 1 1.9-1.1l12.4 7.3a1.24 1.24 0 0 1 0 2.2L7.9 20.4A1.25 1.25 0 0 1 6 19.3Z"/></svg></span>
+          <span class="scene-inspect" aria-hidden="true"><img src="assets/media/mallet-final.webp" alt="" loading="lazy"><b>Final frame</b></span>
+        </div>
+        <div class="scene-caption"><span>Striking a block</span><svg class="ic i-expand" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6m12-6h6v6M9 21H3v-6m12 6h6v-6"/></svg></div>
+        <p class="deck">Use the claw hammer to strike the red block.</p>
+        <div class="scene-evidence">
+          <span class="evidence-kind">Robot motion</span>
+<p>The arm lifts the hammer by its handle and swings the head down onto the block.</p>        </div>
+        <div class="scene-outcome pass">
+          <div class="scene-end"><img src="assets/media/mallet-final.webp" alt="Final frame" width="84" height="78" loading="lazy"><span aria-hidden="true">Final frame</span></div>
+          <div class="outcome-text"><span class="scene-status"><svg class="ic i-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Success</span>
+          <b>Block struck</b><small>110 steps · 30 Hz</small></div>
+        </div>
+      </a>
+      <a class="scene" id="demo-yellow" data-cue="yellow" data-group="dialogue" href="assets/media/yellow.mp4" data-sim="MuJoCo · 20 Hz" data-story="After confirming the instruction, the agent transfers the yellow bowl to the plate." data-request="Briefly confirm what you will do, then pick up the yellow bowl and place it on the plate." data-reply="Understood. I will proceed.">
+        <div class="scene-pic">
+          <img src="assets/media/yellow.jpg" alt="" loading="lazy" width="512" height="512">
+          <video loop muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+          <span class="clip-type">MuJoCo · 20 Hz</span>
+          <span class="scene-time">4.2 s</span><span class="scene-play"><svg class="ic i-play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.7a1.25 1.25 0 0 1 1.9-1.1l12.4 7.3a1.24 1.24 0 0 1 0 2.2L7.9 20.4A1.25 1.25 0 0 1 6 19.3Z"/></svg></span>
+          <span class="scene-inspect" aria-hidden="true"><img src="assets/media/yellow-final.webp" alt="" loading="lazy"><b>Final frame</b></span>
+        </div>
+        <div class="scene-caption"><span>Bowl to plate</span><svg class="ic i-expand" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6m12-6h6v6M9 21H3v-6m12 6h6v-6"/></svg></div>
+        <p class="deck">Confirm the task, then transfer the yellow bowl to the plate.</p>
+        <div class="scene-evidence">
+          <span class="evidence-kind">Model reply</span>
+<p>“Understood. I will proceed.”</p>
+        </div>
+        <div class="scene-outcome pass">
+          <div class="scene-end"><img src="assets/media/yellow-final.webp" alt="Final frame" width="84" height="78" loading="lazy"><span aria-hidden="true">Final frame</span></div>
+          <div class="outcome-text"><span class="scene-status"><svg class="ic i-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Success</span>
+          <b>Yellow bowl on plate</b><small>84 steps · 7.77 s total</small></div>
+        </div>
+      </a>
+      <a class="scene" id="demo-cabinet" data-cue="cabinet" data-group="dialogue" href="assets/media/cabinet.mp4" data-sim="MuJoCo · 20 Hz" data-story="The arm lifts the bowl above table height and places it on top of the cabinet." data-request="Briefly confirm what you will do, then pick up the white bowl and place it on the top of the cabinet." data-reply="Understood. I will proceed.">
+        <div class="scene-pic">
+          <img src="assets/media/cabinet.jpg" alt="" loading="lazy" width="512" height="512">
+          <video loop muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+          <span class="clip-type">MuJoCo · 20 Hz</span>
+          <span class="scene-time">5.2 s</span><span class="scene-play"><svg class="ic i-play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.7a1.25 1.25 0 0 1 1.9-1.1l12.4 7.3a1.24 1.24 0 0 1 0 2.2L7.9 20.4A1.25 1.25 0 0 1 6 19.3Z"/></svg></span>
+          <span class="scene-inspect" aria-hidden="true"><img src="assets/media/cabinet-final.webp" alt="" loading="lazy"><b>Final frame</b></span>
+        </div>
+        <div class="scene-caption"><span>Reaching a higher surface</span><svg class="ic i-expand" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6m12-6h6v6M9 21H3v-6m12 6h6v-6"/></svg></div>
+        <p class="deck">Confirm the task, then lift the white bowl onto the top of the cabinet.</p>
+        <div class="scene-evidence">
+          <span class="evidence-kind">Model reply</span>
+<p>“Understood. I will proceed.”</p>
+        </div>
+        <div class="scene-outcome pass">
+          <div class="scene-end"><img src="assets/media/cabinet-final.webp" alt="Final frame" width="84" height="78" loading="lazy"><span aria-hidden="true">Final frame</span></div>
+          <div class="outcome-text"><span class="scene-status"><svg class="ic i-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Success</span>
+          <b>Bowl on cabinet</b><small>103 steps · 8.87 s total</small></div>
+        </div>
+      </a>
+      <a class="scene" id="demo-soup" data-cue="soup" data-group="dialogue" href="assets/media/soup.mp4" data-sim="MuJoCo · 20 Hz" data-story="The agent picks out the alphabet soup can and moves it into the basket." data-request="Briefly confirm what you will do, then pick up the alphabet soup and place it in the basket." data-reply="Understood. I will proceed.">
+        <div class="scene-pic">
+          <img src="assets/media/soup.jpg" alt="" loading="lazy" width="512" height="512">
+          <video loop muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+          <span class="clip-type">MuJoCo · 20 Hz</span>
+          <span class="scene-time">6.6 s</span><span class="scene-play"><svg class="ic i-play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.7a1.25 1.25 0 0 1 1.9-1.1l12.4 7.3a1.24 1.24 0 0 1 0 2.2L7.9 20.4A1.25 1.25 0 0 1 6 19.3Z"/></svg></span>
+          <span class="scene-inspect" aria-hidden="true"><img src="assets/media/soup-final.webp" alt="" loading="lazy"><b>Final frame</b></span>
+        </div>
+        <div class="scene-caption"><span>Sorting a soup can</span><svg class="ic i-expand" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6m12-6h6v6M9 21H3v-6m12 6h6v-6"/></svg></div>
+        <p class="deck">Confirm the task, then pick out the alphabet soup can and place it in the basket.</p>
+        <div class="scene-evidence">
+          <span class="evidence-kind">Model reply</span>
+<p>“Understood. I will proceed.”</p>
+        </div>
+        <div class="scene-outcome pass">
+          <div class="scene-end"><img src="assets/media/soup-final.webp" alt="Final frame" width="84" height="78" loading="lazy"><span aria-hidden="true">Final frame</span></div>
+          <div class="outcome-text"><span class="scene-status"><svg class="ic i-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Success</span>
+          <b>Soup can in basket</b><small>131 steps · 10.72 s total</small></div>
+        </div>
+      </a>
+      <a class="scene" id="demo-clock" data-cue="clock" data-group="two" href="assets/media/clock.mp4" data-sim="RoboTwin 2.0 · 30 Hz" data-story="The gripper reaches the top button at the lower right of the camera view. The gallery shows a close-up. This replay shows the full frame." data-request="Press the alarm-clock with large numbers&#39;s center top button" data-reply="">
+        <div class="scene-pic">
+          <img src="assets/media/clock.jpg" alt="" loading="lazy" width="512" height="512">
+          <video loop muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+          <span class="clip-type">RoboTwin 2.0 · 30 Hz</span>
+<span class="clip-closeup">Close-up</span>          <span class="scene-time">1.8 s</span><span class="scene-play"><svg class="ic i-play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.7a1.25 1.25 0 0 1 1.9-1.1l12.4 7.3a1.24 1.24 0 0 1 0 2.2L7.9 20.4A1.25 1.25 0 0 1 6 19.3Z"/></svg></span>
+          <span class="scene-inspect" aria-hidden="true"><img src="assets/media/clock-final.webp" alt="" loading="lazy"><b>Final frame</b></span>
+        </div>
+        <div class="scene-caption"><span>Pressing an alarm clock</span><svg class="ic i-expand" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6m12-6h6v6M9 21H3v-6m12 6h6v-6"/></svg></div>
+        <p class="deck">Press the center button on top of the alarm clock.</p>
+        <div class="scene-evidence">
+          <span class="evidence-kind">Robot motion</span>
+<p>The gripper approaches from the right and presses the top button.</p>        </div>
+        <div class="scene-outcome pass">
+          <div class="scene-end"><img src="assets/media/clock-final.webp" alt="Final frame" width="84" height="78" loading="lazy"><span aria-hidden="true">Final frame</span></div>
+          <div class="outcome-text"><span class="scene-status"><svg class="ic i-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Success</span>
+          <b>Button pressed</b><small>35 steps · 30 Hz</small></div>
+        </div>
+      </a>
+      <a class="scene" id="demo-rotation" data-cue="rotation" data-group="limit" href="assets/media/rotation.mp4" data-sim="MuJoCo · 20 Hz" data-story="In another trial with the rotated box, the model confirms the instruction but never completes the placement. The 90° rotation was the hardest scene in the paper." data-request="Briefly confirm what you will do, then pick up the macaroni box and place it in the basket." data-reply="Understood. I will proceed.">
+        <div class="scene-pic">
+          <img src="assets/media/rotation.jpg" alt="" loading="lazy" width="512" height="512">
+          <video loop muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+          <span class="clip-type">MuJoCo · 20 Hz</span>
+          <span class="scene-time">26.1 s</span><span class="scene-play"><svg class="ic i-play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.7a1.25 1.25 0 0 1 1.9-1.1l12.4 7.3a1.24 1.24 0 0 1 0 2.2L7.9 20.4A1.25 1.25 0 0 1 6 19.3Z"/></svg></span>
+          <span class="scene-inspect" aria-hidden="true"><img src="assets/media/rotation-final.webp" alt="" loading="lazy"><b>Final frame</b></span>
+        </div>
+        <div class="scene-caption"><span>A missed placement</span><svg class="ic i-expand" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6m12-6h6v6M9 21H3v-6m12 6h6v-6"/></svg></div>
+        <p class="deck">Confirm the task, then move the macaroni box to the basket. The box is rotated 90°.</p>
+        <div class="scene-evidence">
+          <span class="evidence-kind">Model reply</span>
+<p>“Understood. I will proceed.”</p>
+        </div>
+        <div class="scene-outcome miss">
+          <div class="scene-end"><img src="assets/media/rotation-final.webp" alt="Final frame" width="84" height="78" loading="lazy"><span aria-hidden="true">Final frame</span></div>
+          <div class="outcome-text"><span class="scene-status"><svg class="ic i-exit" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg>Failure</span>
+          <b>Placement failed</b><small>520 steps · 20 Hz</small></div>
+        </div>
+      </a>
+    </div>
+    <div class="rail-bottom"><div class="track"><i></i></div><span>Clips show motion only. Total time includes policy waits.</span></div>
+  </section>
+
+<div class="bound wrap">
+  <aside class="sidenav" aria-label="Article contents">
+    <div class="sidenav-core">
+      <button class="jump-title" id="contents-toggle" aria-expanded="false" aria-controls="jump-links">
+        <span class="mono">Contents</span><strong id="current-chapter">In brief</strong><svg class="ic i-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div id="jump-links">
+        <a href="#summary">In brief</a>
+<span class="aside-cut"></span>        <a href="#how-it-works"><span>01</span>How it works</a>
+        <a href="#method"><span>02</span>One generation stream</a>
+        <a href="#decoder"><span>03</span>Decoding motion</a>
+        <a href="#synthesis"><span>04</span>Data synthesis</a>
+        <a href="#builder">Training examples</a>
+        <a href="#training">Training recipe</a>
+<span class="aside-cut"></span>        <a href="#results"><span>05</span>Manipulation &amp; latency</a>
+        <a href="#sensor"><span>06</span>Sensor experiment</a>
+        <a href="#unseen"><span>07</span>Unseen scenes</a>
+        <a href="#bimanual"><span>08</span>Two arms</a>
+        <a href="#general"><span>09</span>Language &amp; tools</a>
+        <a href="#ablations"><span>10</span>Ablations</a>
+        <a href="#limits"><span>11</span>Limitations</a>
+<span class="aside-cut"></span>        <a href="#resources">Figures &amp; data</a>
+        <a href="#citation">BibTeX</a>
+      </div>
+    </div>
+  </aside>
+  <article id="article">
+    <section class="chapter summary" id="summary">
+      <div class="eyebrow"><i></i>In brief</div>
+      <h2>When should a robot stop to think?</h2>
+      <p class="lead">A robot reaching for a bowl needs frequent visual feedback. If a sensor says the stove is hot, the robot also needs time to change its plan. Can the same vision-language model do both?</p>
+      <p>Unified-RUA is a 4B robot-use agent that answers questions, calls tools and generates continuous motion. On each control turn, the <strong>first generated token</strong> decides whether to move immediately or reason first. After the action marker, one forward pass produces the next 0.40 seconds of motion.</p>
+      <div class="headline-results">
+        <a href="#results"><div>95.4<span>%</span></div><b>LIBERO success</b><small>2,000 episodes</small></a>
+        <a href="#timing"><div>204.2<span> ms</span></div><b>Mean latency</b><small>Per 400 ms chunk</small></a>
+        <a href="#repair"><div>38<span>/40</span></div><b>Tasks recovered</b><small>Injected plan errors</small></a>
+        <a href="#general"><div>0<span></span></div><b>Action tokens in text</b><small>4,933 evaluation items</small></a>
+      </div>
+      <p class="caption">All manipulation results come from simulation. LIBERO success is measured after subgoal training. The interactive demos and timing study use a further round of <a href="#synthesis">tool and reply training</a>.</p>
+      <a class="next-hop" href="#how-it-works"><svg class="ic i-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg> Follow a complete task</a>
+    </section>
+
+    <section class="chapter" id="how-it-works">
+        <div class="article-title">
+    <div class="section-id">01</div>
+    <h2>How it works</h2>
+    <a class="permalink" href="#how-it-works" aria-label="Link to How it works"><svg class="ic i-link" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 15 6-6m-3 9-1.5 1.5a4.95 4.95 0 1 1-7-7L7 9a4.9 4.9 0 0 1 5-1M12 6l1.5-1.5a4.95 4.95 0 1 1 7 7L17 15a4.9 4.9 0 0 1-5 1"/></svg></a>
+  </div>
+  <p class="lead">The plan says the robot has grasped the bowl. The camera shows it on the table. Watch the agent correct the plan and finish the task.</p>
+      <div class="walk" id="walk" role="group" aria-label="Drawer task walkthrough" aria-describedby="walk-guide" data-route-name="None" data-waypoint="0" data-beat="0">
+        <div class="walk-top">
+          <div class="episode-tag"><span class="signal-dot"></span>LIBERO-10<span>·</span><span>Task 3</span></div>
+          <div class="walk-tools" role="group" aria-label="Walkthrough playback">
+            <button type="button" id="walk-speed" aria-label="Playback speed, 1×" title="Change playback speed">1×</button>
+            <button type="button" id="walk-prev" class="circle" aria-label="Previous step" title="Previous step (←)" aria-keyshortcuts="ArrowLeft" disabled><svg class="ic i-left" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+            <button type="button" id="walk-toggle" class="walk-toggle" aria-label="Play walkthrough"><svg class="ic i-play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.7a1.25 1.25 0 0 1 1.9-1.1l12.4 7.3a1.24 1.24 0 0 1 0 2.2L7.9 20.4A1.25 1.25 0 0 1 6 19.3Z"/></svg> Play</button>
+            <button type="button" id="walk-next" class="circle" aria-label="Next step" title="Next step (→)" aria-keyshortcuts="ArrowRight"><svg class="ic i-right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+          </div>
+        </div>
+        <div class="instruction">“Put the black bowl in the bottom drawer of the cabinet and close it.”</div>
+        <div class="waypoints" role="group" aria-label="Task stages">
+          <button type="button" data-way="0" aria-pressed="true">
+            <span class="way-image"><img src="assets/media/drawer-f0.webp" width="48" height="42" loading="lazy" alt=""><svg class="ic i-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></span>
+            <span class="way-name"><small>01</small><b>Plan</b></span>
+            <i></i>
+          </button>
+          <button type="button" data-way="1" aria-pressed="false">
+            <span class="way-image"><img src="assets/media/drawer-f40.webp" width="48" height="42" loading="lazy" alt=""><svg class="ic i-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></span>
+            <span class="way-name"><small>02</small><b>Repair</b></span>
+            <i></i>
+          </button>
+          <button type="button" data-way="2" aria-pressed="false">
+            <span class="way-image"><img src="assets/media/drawer-f104.webp" width="48" height="42" loading="lazy" alt=""><svg class="ic i-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></span>
+            <span class="way-name"><small>03</small><b>Grasp</b></span>
+            <i></i>
+          </button>
+          <button type="button" data-way="3" aria-pressed="false">
+            <span class="way-image"><img src="assets/media/drawer-f176.webp" width="48" height="42" loading="lazy" alt=""><svg class="ic i-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></span>
+            <span class="way-name"><small>04</small><b>Place</b></span>
+            <i></i>
+          </button>
+          <button type="button" data-way="4" aria-pressed="false">
+            <span class="way-image"><img src="assets/media/drawer-f230.webp" width="48" height="42" loading="lazy" alt=""><svg class="ic i-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></span>
+            <span class="way-name"><small>05</small><b>Close</b></span>
+            <i></i>
+          </button>
+        </div>
+        <div class="flow" data-flow="0" role="group" aria-label="Steps within this stage">
+          <div class="flow-node observe" data-progress="active">
+            <button type="button" class="node-heading" data-beat-select="0" aria-pressed="true" aria-describedby="flow-input">
+          <span class="beat-number">1</span><span>Observe</span><i></i>
+        </button>
+            <div class="node-art frame">
+              <img id="flow-image" width="512" height="512" src="assets/media/drawer-f0.webp" loading="lazy" alt="The bowl is on the table beside the open drawer.">
+            </div>
+            <div class="node-caption" id="flow-input">The bowl is on the table.</div>
+          </div>
+          <div class="flow-node route" data-progress="next">
+            <button type="button" class="node-heading" data-beat-select="1" aria-pressed="false" aria-describedby="flow-note">
+          <span class="beat-number">2</span><span>First token</span><i></i>
+        </button>
+            <div class="node-art">
+              <div class="vlm-node"><span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 42" fill="none">
+<g stroke-linecap="round" stroke-width="4.1">
+<path stroke="#A21C34" d="M5 9v12.5a15.8 15.8 0 0 0 31.6 0V18"/>
+<path stroke="#A21C34" d="M11.5 6v15.5a9.3 9.3 0 1 0 18.6 0V9"/>
+<path stroke="#006D78" d="M18 10v11.5a2.8 2.8 0 0 0 5.6 0V14"/></g>
+<circle cx="36.6" cy="10.5" r="2.7" fill="#006D78"/></svg></span>VLM</div>
+              <svg class="fork" viewBox="0 0 160 40" preserveAspectRatio="none" aria-hidden="true"><path class="to-fast" d="M80 0V7Q80 18 70 18H51Q40 18 40 28V39"/><path class="to-think" d="M80 0V7Q80 18 90 18H109Q120 18 120 28V39"/></svg>
+              <div class="fork-labels"><b class="fast-name">Fast</b><b class="think-name">Think</b></div>
+              <code id="flow-choice"></code>
+            </div>
+            <div class="node-caption" id="flow-note">Choose how to respond.</div>
+          </div>
+          <div class="flow-node state" data-progress="next">
+            <button type="button" class="node-heading" data-beat-select="2" aria-pressed="false" aria-describedby="flow-state">
+          <span class="beat-number">3</span><span>Subgoals</span><i></i>
+        </button>
+            <div class="node-art">
+              <div class="tool-name" id="flow-tool">Working memory</div>
+              <div class="empty-plan" id="flow-empty">
+                <svg aria-hidden="true" width="38" height="35" viewBox="0 0 38 35" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="5" cy="7" r="2.7"/><circle cx="5" cy="17" r="2.7"/><circle cx="5" cy="27" r="2.7"/><path d="M13 7H34M13 17H30M13 27H23"/></svg>
+                <span>No subgoals yet</span>
+              </div>
+              <ol id="flow-list" hidden>
+<li data-state="pending"><i aria-hidden="true"></i><span>Grasp bowl</span></li><li data-state="pending"><i aria-hidden="true"></i><span>Place in drawer</span></li><li data-state="pending"><i aria-hidden="true"></i><span>Close drawer</span></li>              </ol>
+            </div>
+            <div class="node-caption" id="flow-state">The list starts empty.</div>
+          </div>
+          <div class="flow-node effect" data-progress="next">
+            <button type="button" class="node-heading" data-beat-select="3" aria-pressed="false" aria-describedby="flow-output">
+          <span class="beat-number">4</span><span>Output</span><i></i>
+        </button>
+            <div class="node-art frame" id="effect-frame">
+              <video id="flow-clip" src="assets/media/drawer.mp4" muted preload="none" playsinline hidden aria-label="Motion from the recorded drawer task"></video>
+              <img id="flow-still" src="assets/media/drawer-f0.webp" width="512" height="512" alt="" loading="lazy" hidden>
+              <div id="flow-cover"><span class="mono">Working memory</span><div><i>1</i><svg class="ic i-right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg><i>2</i><svg class="ic i-right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg><i>3</i></div><small>Plan saved</small></div>
+              <span class="result-hold" id="output-hold" hidden>Previous result</span>
+              <span class="clip-time" aria-hidden="true" hidden><i></i></span>
+            </div>
+            <div class="node-caption" id="flow-output">Save the plan for the next turn.</div>
+          </div>
+        </div>
+        <div class="token-box">
+          <div class="token-label">Generation stream</div>
+          <div class="token-sequence">
+            <div class="token-stream" id="walk-stream"></div>
+            <span id="stream-start">Input cached. Waiting for the first token.</span>
+          </div>
+        </div>
+        <div class="walk-summary">
+          <span class="step-index" id="walk-index">1 / 4</span>
+          <div id="walk-narration" role="status" aria-atomic="true"><b id="walk-title">Read the task.</b> <span id="walk-detail">The model sees the camera views, arm state and instruction.</span></div>
+        </div>
+      </div>
+      <div class="pair-links"><p class="caption" id="walk-guide">Choose a stage, then click a column or use ← and → to step through it. The five stages illustrate a 29-call episode. The injected error and first repair come from the evaluation log.</p><a class="textlink" href="assets/media/drawer.mp4" data-open="drawer"><svg class="ic i-play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.7a1.25 1.25 0 0 1 1.9-1.1l12.4 7.3a1.24 1.24 0 0 1 0 2.2L7.9 20.4A1.25 1.25 0 0 1 6 19.3Z"/></svg> Full motion</a></div>
+      <p>At the beginning of a turn, the VLM reads the latest camera views, the prompt, the arm state and a small, writable list of subgoals. It caches that input once. If it calls a tool, it appends the result to the same context and continues generating. When the arm moves, a fresh observation starts the next control turn.</p>
+      <p>The distinction matters over long episodes. The <strong>prefix cache</strong> avoids processing an image twice within a turn. The <strong>subgoal list</strong> carries progress across turns without replaying the entire conversation.</p>
+      <figure class="paperfig panorama">
+  <a class="fig-open" href="assets/paper/fig2.png" data-fig="2" aria-label="Enlarge figure 2, Planning and recovery"><img loading="lazy" width="2380" height="606" src="assets/paper/fig2.png" alt="Planning and recovery"><i><svg class="ic i-zoom" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></i></a>
+  <figcaption><b>Fig. 2</b> Initial planning writes subgoals. Each control round reads their current state alongside a new observation.</figcaption>
+</figure>
+      <div class="subsection" id="repair">
+        <h3>What if the plan says the bowl is already in hand?</h3>
+        <p>We deliberately marked the grasp complete while the bowl was still on the table. In this recording, the very first call reopened step 1 and moved the placement back to pending. Compare the two states below.</p>
+        <div class="repair-grid">
+          <div class="repair-shot">
+            <img src="assets/media/drawer-f0.webp" width="512" height="512" loading="lazy" alt="Open fingers and a bowl still resting on the tabletop.">
+            <span>Before the first action</span>
+          </div>
+          <div class="repair-code">
+            <div class="choice patch-choice" role="group" aria-label="Inspect subgoal state">
+<button data-patch="before" aria-pressed="false">Injected state</button><button data-patch="after" aria-pressed="true">After tool call</button></div>
+            <div class="checklist" id="repair-list">
+              <div><span>1</span><b>Grasp bowl</b><em>in progress</em></div>
+              <div><span>2</span><b>Place in drawer</b><em>pending</em></div>
+              <div><span>3</span><b>Close drawer</b><em>pending</em></div>
+            </div>
+            <div class="patch-log"><span>Recorded tool call</span><code>todo_patch({<wbr>"in_progress":"1",<wbr>"reopen":["1"]})</code></div>
+          </div>
+        </div>
+        <p>The model also indicated a forward adjustment before moving. Across 40 injected errors, it reopened the affected step in all 40 and <strong>finished the task in 38</strong>. Detecting a mismatch and completing a manipulation are separate outcomes.</p>
+        <div class="inline-actions"><a class="textlink" href="#sensor" data-clock-link="drawer"><svg class="ic i-play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.7a1.25 1.25 0 0 1 1.9-1.1l12.4 7.3a1.24 1.24 0 0 1 0 2.2L7.9 20.4A1.25 1.25 0 0 1 6 19.3Z"/></svg> Inspect all 29 calls</a><a class="textlink" href="assets/paper/Unified-RUA.pdf#page=6" target="_blank" rel="noopener">Algorithm 1 <svg class="ic i-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+      </div>
+    </section>
+
+    <section class="chapter" id="method">
+        <div class="article-title">
+    <div class="section-id">02</div>
+    <h2>One generation stream</h2>
+    <a class="permalink" href="#method" aria-label="Link to One generation stream"><svg class="ic i-link" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 15 6-6m-3 9-1.5 1.5a4.95 4.95 0 1 1-7-7L7 9a4.9 4.9 0 0 1 5-1M12 6l1.5-1.5a4.95 4.95 0 1 1 7 7L17 15a4.9 4.9 0 0 1-5 1"/></svg></a>
+  </div>
+  <p class="lead">How can the same model write a sentence, call a tool and move a gripper? The key is what it generates next.</p>
+      <p>A tool-augmented agent can hand off a command such as <code>pick(cup)</code> to an external skill. A text-action agent can spell out the next pose one token at a time. Both put work between the image and the next motion update. A conventional vision-language-action model can move quickly with an action head, but its language behavior can change during adaptation.</p>
+      <figure class="paperfig panorama">
+  <a class="fig-open" href="assets/paper/fig1.png" data-fig="1" aria-label="Enlarge figure 1, Comparing four control interfaces"><img loading="lazy" width="2380" height="887" src="assets/paper/fig1.png" alt="Comparing four control interfaces"><i><svg class="ic i-zoom" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></i></a>
+  <figcaption><b>Fig. 1</b> The choice of output changes both the controller and the language abilities that remain available.</figcaption>
+</figure>
+      <p>Unified-RUA keeps the pretrained vocabulary and uses the VLM’s own output projection for language and motion. The text and tool path stays available during control. A single action marker starts trajectory decoding, without an external 3D perception service, inverse-kinematics pipeline or separate action head.</p>
+      <div class="subsection" id="routing">
+        <h3>The first token decides when to think</h3>
+        <p>Try the three paths below. The robot gets the same model weights on every call. There is no separate mode classifier or runtime adapter switch.</p>
+        <div class="routes">
+          <div class="choice route-choice" role="group" aria-label="Select a generation path">
+<button data-route="fast" aria-pressed="true">Fast mode</button><button data-route="think" aria-pressed="false">Think mode</button><button data-route="reply" aria-pressed="false">VQA &amp; tools</button></div>
+          <div class="stream-grid">
+            <div class="stream-left"><span class="mono">Prefix KV cache</span><b>RGB + prompt</b><small>Robot state · Subgoals</small></div>
+            <svg class="ic i-right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+            <div class="stream-right">
+              <div class="seq" data-seq="fast" >
+                <b>Direct control</b>
+                <div class="seq-tokens"><span class="tok act">&lt;|box_start|&gt;</span><svg class="ic i-right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg><span class="tok act">q₁ … q₂₅</span><svg class="ic i-right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg><span class="tok motion">Trajectory</span></div>
+                <p>When the grasp is on track, the first token is the action marker. All query positions enter the model together, with no intervening text.</p>
+              </div>
+              <div class="seq" data-seq="think" hidden>
+                <b>Reason, update, then act</b>
+                <div class="seq-tokens"><span class="tok text">&lt;think&gt;</span><svg class="ic i-right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg><span class="tok text">Check grasp</span><svg class="ic i-right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg><span class="tok tool">todo_patch</span><svg class="ic i-right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg><span class="tok tool">Result</span><svg class="ic i-right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg><span class="tok act">&lt;|box_start|&gt;</span><svg class="ic i-right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg><span class="tok act">q₁ … q₂₅</span><svg class="ic i-right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg><span class="tok motion">Trajectory</span></div>
+                <p>A conflicting observation opens a short reasoning block. The model can call a tool, append its response to the cached prefix and then decode motion.</p>
+              </div>
+              <div class="seq" data-seq="reply" hidden>
+                <b>Reply without motion</b>
+                <div class="seq-tokens"><span class="tok text">Question</span><svg class="ic i-right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg><span class="tok tool">Optional tool</span><svg class="ic i-right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg><span class="tok text">Text reply</span></div>
+                <p>For a visual question or a tool request, the turn can end with text. No action queries are appended and the robot receives no trajectory.</p>
+              </div>
+            </div>
+          </div>
+          <div class="route-key"><span><i class="dot teal"></i>Language & tools</span><span><i class="dot red"></i>Action marker & queries</span></div>
+        </div>
+        <div class="fig-pair">
+          <figure class="paperfig ">
+  <a class="fig-open" href="assets/paper/fig3.png" data-fig="3" aria-label="Enlarge figure 3, Architecture and generation"><img loading="lazy" width="1560" height="1496" src="assets/paper/fig3.png" alt="Architecture and generation"><i><svg class="ic i-zoom" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></i></a>
+  <figcaption><b>Fig. 3</b> The same VLM can produce an immediate trajectory, reason before acting, or finish with a text reply.</figcaption>
+</figure>
+          <div>
+            <h4>Where does the decision come from?</h4>
+            <p>In a control turn, greedy decoding compares two distinct first tokens. <code>&lt;|box_start|&gt;</code> goes straight to motion. <code>&lt;think&gt;</code> starts a short observation, typically 4–32 tokens, which can describe a correction or trigger a tool call.</p>
+            <p>Always opening a thought block creates a subtle bias. Many different words could begin an explanation, while a single closing token can skip it. The most likely individual word may lose even when reasoning is more likely overall.</p>
+          </div>
+        </div>
+        <div class="experiment-box" id="dilution">
+          <div class="box-cap"><span class="mono">Try the routing rule</span><span>Illustrative probabilities</span></div>
+          <div class="weigh">
+            <div class="formula-control"><label for="prob">Probability of reasoning <output id="prob-value" for="prob">90%</output></label><input id="prob" type="range" min="1" max="99" value="90" step="1"><small>10 equally likely opening words</small></div>
+            <div class="prob-demo">
+              <div><span>Always start with <code>&lt;think&gt;</code></span><b id="empty-pick">Skip</b></div>
+              <div class="mix" id="empty-mix" aria-hidden="true"></div>
+              <small id="empty-why">Each word has 9%. Closing has 10%.</small>
+            </div>
+            <div class="prob-demo">
+              <div><span>Route on the first token</span><b id="greedy-pick">Think</b></div>
+              <div class="mix" id="greedy-mix" aria-hidden="true"></div>
+              <small id="greedy-why">Think has 90%. Act has 10%.</small>
+            </div>
+          </div>
+          <div class="mini-note">Drag the slider. Teal shows reasoning probability. Burgundy shows skipping or acting immediately. <a class="textlink" href="assets/paper/Unified-RUA.pdf#page=5" target="_blank" rel="noopener">Proposition 3.2 <svg class="ic i-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+        </div>
+      </div>
+    </section>
+    <section class="chapter" id="decoder">
+        <div class="article-title">
+    <div class="section-id">03</div>
+    <h2>From tokens to continuous motion</h2>
+    <a class="permalink" href="#decoder" aria-label="Link to From tokens to continuous motion"><svg class="ic i-link" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 15 6-6m-3 9-1.5 1.5a4.95 4.95 0 1 1-7-7L7 9a4.9 4.9 0 0 1 5-1M12 6l1.5-1.5a4.95 4.95 0 1 1 7 7L17 15a4.9 4.9 0 0 1-5 1"/></svg></a>
+  </div>
+  <p class="lead">A trajectory describes a shape over time. The model predicts the shape once, then samples it at the control rate.</p>
+      <div class="decoder-layout">
+        <div>
+          <h3>25 parallel queries per arm</h3>
+          <p>The model appends 25 fixed query positions after the action marker. Six coordinates describe translation and rotation relative to the tool’s starting frame. Each coordinate uses four Legendre coefficients, giving 24 scalar values. The remaining position selects one of 256 gripper transitions.</p>
+          <p>All positions are evaluated in <strong>one cached causal forward pass</strong>. Two arms use 50 positions in that same pass.</p>
+        </div>
+        <figure class="paperfig ">
+  <a class="fig-open" href="assets/paper/fig4.png" data-fig="4" aria-label="Enlarge figure 4, Continuous trajectory decoding"><img loading="lazy" width="1560" height="1410" src="assets/paper/fig4.png" alt="Continuous trajectory decoding"><i><svg class="ic i-zoom" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></i></a>
+  <figcaption><b>Fig. 4</b> Parallel queries predict the shape of a trajectory. Sampling that curve produces control steps.</figcaption>
+</figure>
+      </div>
+      <div class="subsection">
+        <h3>Shape a single coordinate</h3>
+        <p>Move a coefficient or choose a preset. The four terms add up to a continuous curve. The dots show eight samples taken 50 ms apart over a 400 ms window.</p>
+        <div class="curve-lab">
+          <div class="box-cap"><span class="mono">Trajectory explorer</span><div class="choice shape-choice" role="group" aria-label="Curve presets">
+<button data-shape="lift" aria-pressed="true">Lift</button><button data-shape="settle" aria-pressed="false">Settle</button><button data-shape="bend" aria-pressed="false">Reverse</button></div></div>
+          <div class="curve-two">
+            <div>
+              <svg class="curve-plot" id="curve-plot" viewBox="0 0 500 264" role="img" aria-label="Normalized coordinate and eight sampled control points">
+                <defs><linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#00747b" stop-opacity=".15"/><stop offset="1" stop-color="#00747b" stop-opacity=".01"/></linearGradient></defs>
+                <g id="curve-grid"></g><path id="fill-line" fill="url(#shade)"/><path id="main-line" fill="none" stroke="#006d78" stroke-width="3.5" stroke-linecap="round"/><g id="curve-samples"></g>
+              </svg>
+              <div class="sample-strip"><span>20 Hz</span><div id="sample-values"></div></div>
+            </div>
+            <div class="curve-control">
+              <div><label for="coef0"><code>c₀</code> Constant <output id="out0" for="coef0"></output></label><input id="coef0" type="range" min="-1" max="1" step="0.01" value="0.2"></div>
+              <div><label for="coef1"><code>c₁</code> Linear <output id="out1" for="coef1"></output></label><input id="coef1" type="range" min="-1" max="1" step="0.01" value="0.46"></div>
+              <div><label for="coef2"><code>c₂</code> Quadratic <output id="out2" for="coef2"></output></label><input id="coef2" type="range" min="-1" max="1" step="0.01" value="-0.12"></div>
+              <div><label for="coef3"><code>c₃</code> Cubic <output id="out3" for="coef3"></output></label><input id="coef3" type="range" min="-1" max="1" step="0.01" value="-0.08"></div>
+              <button id="reset-coeffs" class="textlink"><svg class="ic i-replay" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 4.2v6h6M4 10a8.1 8.1 0 1 1 .8 7"/></svg> Reset</button>
+            </div>
+          </div>
+          <div class="mini-note">Illustration in normalized units. The samples here use the start of each control interval. The last command covers 350–400 ms.</div>
+        </div>
+      </div>
+      <h3>How do words become numbers?</h3>
+      <p>We reserve 256 rarely used tokens in the frozen vocabulary as ordered anchors between −1 and +1. During ordinary generation their logits are masked. At action-query positions the mask flips, so the model can put probability only on those 256 anchors.</p>
+      <div class="anchor-example">
+        <div>
+          <span class="mono">Two neighboring anchors</span>
+          <div class="anchor-grid"><div><b>0.2000</b><i style="--level:65%"></i><span>65%</span></div><div><b>0.2078</b><i style="--level:35%"></i><span>35%</span></div></div>
+        </div>
+        <svg class="ic i-right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        <div><span class="mono">Expected value</span><strong>0.2027</strong><small>0.65 × 0.2000 + 0.35 × 0.2078</small></div>
+      </div>
+      <p>A two-hot target shares weight between the two nearest anchors. At inference, the expected value across the full distribution can fall between anchors. The example above uses just two nonzero weights. The gripper uses a categorical choice instead.</p>
+<details class="notes"><summary><span>Why use a frozen vocabulary and Legendre polynomials?</span><svg class="ic i-plus" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M12 3v18"/></svg></summary><div>      <p>We choose action anchors with little projection onto the active language subspace. Under the action mask, the action loss has zero derivative with respect to excluded language logits. This constrains the direct readout gradient. Shared backbone updates can still change language accuracy, which we measure separately.</p>
+      <p>The four basis functions have orders 0 to 3. A nonperiodic basis can represent motion that enters or leaves the window with a nonzero slope. Our first-step errors are reported in the <a href="#ablations">basis ablation</a>.</p>
+      <a class="textlink" href="assets/paper/Unified-RUA.pdf#page=15" target="_blank" rel="noopener">Read the proof <svg class="ic i-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+</div></details>    </section>
+        <section class="chapter" id="synthesis">
+        <div class="article-title">
+    <div class="section-id">04</div>
+    <h2>How we synthesize training data</h2>
+    <a class="permalink" href="#synthesis" aria-label="Link to How we synthesize training data"><svg class="ic i-link" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 15 6-6m-3 9-1.5 1.5a4.95 4.95 0 1 1-7-7L7 9a4.9 4.9 0 0 1 5-1M12 6l1.5-1.5a4.95 4.95 0 1 1 7 7L17 15a4.9 4.9 0 0 1-5 1"/></svg></a>
+  </div>
+  <p class="lead">A demonstration tells us where the gripper moved. How do we teach the model when to think, when to call a tool and what to say before moving?</p>
+      <p>We keep the recorded motion as the action target. We build the missing context around it, using events in the trajectory to decide which kind of turn belongs at each frame. This lets us create new supervision without collecting additional simulator rollouts. <a href="#builder">Explore training examples</a>.</p>
+      <h3>1. Turn a demonstration into control windows</h3>
+      <p>We look for sustained gripper changes, object lifts and handovers. These events divide the episode into ordered subgoals. Inside a smooth movement the target starts with the action marker. At a boundary the target can start with a short observation and a change to the list.</p>
+      <div class="phase-lab">
+        <div class="box-cap"><span class="mono">Select a moment</span><span>Stage labels · illustrative</span></div>
+        <div class="phase-film" role="group" aria-label="Explore demonstration phases">
+          <button data-phase="0" aria-pressed="false">
+            <img width="512" height="512" loading="lazy" src="assets/media/drawer-f0.webp" alt=""><span>Initialize</span><i></i>
+          </button>          <button data-phase="1" aria-pressed="false">
+            <img width="512" height="512" loading="lazy" src="assets/media/drawer-f40.webp" alt=""><span>Approach</span><i></i>
+          </button>          <button data-phase="2" aria-pressed="true">
+            <img width="512" height="512" loading="lazy" src="assets/media/drawer-f104.webp" alt=""><span>Lift</span><i></i>
+          </button>          <button data-phase="3" aria-pressed="false">
+            <img width="512" height="512" loading="lazy" src="assets/media/drawer-f176.webp" alt=""><span>Release</span><i></i>
+          </button>          <button data-phase="4" aria-pressed="false">
+            <img width="512" height="512" loading="lazy" src="assets/media/drawer-f216.webp" alt=""><span>Close</span><i></i>
+          </button>        </div>
+        <div class="phase-now">
+          <div><span>Incoming state</span><b id="phase-from">Grasp in progress</b></div>
+          <svg class="ic i-right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+          <div><span>Supervised turn</span><code id="phase-op">todo_patch</code></div>
+          <svg class="ic i-right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+          <div><span>Motion target</span><b id="phase-to">Carry to drawer</b></div>
+        </div>
+        <p id="phase-why">As the bowl lifts, mark the grasp complete and activate placement. Keep the recorded motion for the next 0.40 seconds.</p>
+      </div>
+      <p class="caption">The strip uses evaluation frames to illustrate the labeling rule. The training examples below come from the training split.</p>
+      <div class="grounding">
+        <div><span class="mono">Language</span><h4>Check the words against the motion</h4>
+          <p>An offline VLM describes what the robot sees. We compare the proposed direction with the measured end-effector motion and discard contradictory text.</p>
+          <div class="direction-example"><span>Example · gripper moves forward</span><b><svg class="ic i-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg> Keep “move forward”</b><s>Discard “move back”</s></div>
+        </div>
+        <div><span class="mono">Motion</span><h4>Keep the recorded trajectory</h4>
+          <p>Recordings span 3–50 Hz. We express each 0.40 s window in the initial tool frame, then fit four coefficients for each of six coordinates.</p>
+          <div class="target-math"><b>24<small>Coefficients</small></b><span>+</span><b>1<small>Gripper class</small></b><span>=</span><b>25<small>Targets per arm</small></b></div>
+        </div>
+      </div>
+      <h3>2. Teach the robot to undo a mistake</h3>
+      <div class="corrupt-example">
+        <div><span>Recorded observation</span><b>Gripper still open</b><small>The next movement approaches the bowl.</small></div>
+        <div><span>Injected subgoal</span><b>Grasp marked done</b><small>Only the input list is corrupted.</small></div>
+        <div><span>Supervision</span><b>Reopen the grasp</b><small>Repair the list, then imitate the original action.</small></div>
+      </div>
+      <p>We take a frame before a step is complete and mark that step as done. The target now includes a brief observation, a <code>todo_patch</code> call that reopens the step, the tool response and the action marker. A successful trajectory can therefore teach recovery without a recorded failure. <a href="#repair">Inspect a test-time repair</a>.</p>
+      <h3>3. Add a conversation to the motion</h3>
+      <p>The interaction training set contains <strong>3,600 distinct LIBERO windows</strong> from 1,268 training episodes. It adds three kinds of supervision in equal numbers. Switch the task type below to inspect actual prompts and visible targets from the data builder.</p>
+      <section class="builder" id="builder" aria-label="Interactive training example">
+        <div class="builder-choices" role="group" aria-label="Choose a synthesis recipe">
+          <button data-recipe="confirm" aria-pressed="false"><span>01</span><b>Confirmation</b><small>1,200 windows</small></button>
+          <button data-recipe="question" aria-pressed="false"><span>02</span><b>Task question</b><small>1,200 windows</small></button>
+          <button data-recipe="tool" aria-pressed="true"><span>03</span><b>Sensor call</b><small>1,200 windows</small></button>
+        </div>
+        <div class="builder-inner">
+          <div class="builder-conditions">
+            <div id="condition-tool"><div class="choice branch-choice" role="group" aria-label="Choose a synthetic tool result">
+<button data-branch="tool24" aria-pressed="true">24°C</button><button data-branch="tool185" aria-pressed="false">185°C</button></div></div>
+            <div hidden id="condition-confirm"><div class="choice confirmation-choice" role="group" aria-label="Choose how to confirm">
+<button data-confirmation="confirm" aria-pressed="true">Direct reply</button><button data-confirmation="brief" aria-pressed="false">Reason first</button></div></div>
+            <div hidden id="condition-question"><span class="mono">Official instruction</span></div>
+            <p id="recipe-caption"></p>
+          </div>
+          <div class="source-window">
+            <span class="source-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 54 40" fill="none" aria-hidden="true"><path stroke="#9babaf" stroke-width="1.5" d="M5 29V4h38m-33 29V9h37"/><rect x="15" y="14" width="36" height="23" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M20 31C27 19 34 33 45 20" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="31" r="2" fill="currentColor"/><circle cx="45" cy="20" r="2" fill="currentColor"/></svg></span>
+            <div><small>Original demonstration</small><b id="sample-source"></b></div><span>0.40 s</span>
+          </div>
+          <div class="label-grid" aria-live="polite">
+            <div class="ctx"><span>Input</span><p id="sample-input"></p></div>
+            <div class="learn" id="sample-call"><span>Tool call</span><p><i>Short reasoning</i><code>query_sensor({<wbr>"sensor": "temperature", <wbr>"asset": "stove"})</code></p></div>
+            <div class="ctx" id="sample-receipt"><span>Tool result</span><p><code id="sample-temp"></code> <small>Context only</small></p></div>
+            <div class="learn"><span>Assistant</span><p><i id="sample-reason">Short reasoning</i><b id="sample-reply"></b> <code>&lt;|box_start|&gt;</code></p></div>
+            <div class="act"><span>Action loss</span><div><div class="label-slots" role="img" aria-label="24 coefficients and one gripper transition"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><small id="sample-target">25 original action targets</small></div></div>
+          </div>
+          <div class="label-legend"><span>Input only</span><span>Language loss</span><span>Action loss</span></div>
+        </div>
+      </section>
+      <p class="caption">The display simplifies the call syntax and collapses reasoning text. Each action label comes from the corresponding demonstration. <a class="textlink" href="assets/paper/Unified-RUA.pdf#page=17" target="_blank" rel="noopener">Appendix B <svg class="ic i-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></p>
+      <div class="contrast-note">
+        <div><b>During synthesis</b><p>We pair two separate bowl demonstrations at the same phase, one going to the stove and one to the plate. A synthetic 24°C or 185°C reading selects the matching reply and trajectory. There are 600 such pairs.</p></div>
+        <div><b>During evaluation</b><p>Both rollouts start from the <strong>same RGB image</strong>. The agent must call the sensor itself and act on the value it receives. The target surface is hidden until the tool responds. <a href="#sensor">Try the paired test</a>.</p></div>
+      </div>
+      <h3>4. Check the training targets</h3>
+      <p>The model learns to request a measurement and use it in a reply. The sensor reading comes from the tool, so its tokens carry no language loss. The motion queries keep the action labels from the matching demonstration.</p>
+      <div class="audit-row">
+        <div><b>3,600 / 3,600</b><span>Action windows retained their original 25 labels</span></div>
+        <div><b>0</b><span>Training episodes shared with the official holdout</span></div>
+        <div><b>768</b><span>Maximum packed sequence length in tokens</span></div>
+      </div>
+<details class="notes"><summary><span>How are the examples selected and verified?</span><svg class="ic i-plus" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M12 3v18"/></svg></summary><div>      <p>For each of the 40 LIBERO tasks, 30 windows teach a visible confirmation and 30 teach a question followed by action. Half of the confirmation examples include brief reasoning. The question examples use 360 destination labels and 840 initial verbs extracted from task instructions. Sensor pairs use separate, unused windows from the two bowl tasks, matched by phase.</p>
+      <p>For each continuous target, the packer verifies both anchor indices and their mixing weight against the original label. It checks that the action marker immediately precedes the 25 slots and that action anchors never appear as language targets. Reserved tokens found in text are re-encoded with equivalent subwords.</p>
+      <p>The interaction extension also prepares 9,640 text-only tool conversations, with 5,241 from Hermes and 4,399 from APIGen-MT. We keep exchanges in which requests match the tool responses and the assistant finishes with an answer. Only the assistant’s turns are supervised. The packing audit excluded 668,777 tool-response tokens from language loss.</p>
+      <p>The counts above describe the interaction extension. They are separate from the sampling percentages in the main training mixture below.</p>
+</div></details>      <h3>5. Mix the new examples into training</h3>
+      <p>For the interaction variant, we start from the subgoal-aligned model and run 1,200 additional updates. The 3,600 windows form a pool. Each batch draws six of them while retaining the original allocation for planning and recovery.</p>
+      <div class="batch-figure" id="batch">
+        <div class="box-cap"><span class="mono">One update · 168 examples</span><a href="assets/paper/training-summary.csv" class="textlink" download><svg class="ic i-download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6"/></svg> Data counts</a></div>
+        <div class="batch-lane">
+          <div><b>42</b> LIBERO examples</div>
+          <div class="batch-slots" aria-hidden="true"><i class="old"></i><i class="old"></i><i class="old"></i><i class="old"></i><i class="old"></i><i class="old"></i><i class="old"></i><i class="old"></i><i class="old"></i><i class="old"></i><i class="old"></i><i class="old"></i><i class="old"></i><i class="old"></i><i class="old"></i><i class="old"></i><i class="old"></i><i class="old"></i><i class="old"></i><i class="old"></i><i class="old"></i><i class="old"></i><i class="old"></i><i class="old"></i><i class="old"></i><i class="old"></i><i class="old"></i><i class="old"></i><i class="old"></i><i class="old"></i><i class="old"></i><i class="old"></i><i class="old"></i><i class="old"></i><i class="old"></i><i class="old"></i><i class="new"></i><i class="new"></i><i class="new"></i><i class="new"></i><i class="new"></i><i class="new"></i></div>
+          <small>36 original</small><small>2 confirmations · 2 task questions · 2 sensor calls</small>
+        </div>
+        <div class="batch-lane">
+          <div><b>8</b> Tool examples</div>
+          <div class="batch-slots" aria-hidden="true"><i class="old"></i><i class="old"></i><i class="old"></i><i class="old"></i><i class="old"></i><i class="old"></i><i class="new"></i><i class="new"></i></div>
+          <small>6 original</small><small>1 Hermes · 1 APIGen-MT</small>
+        </div>
+        <p>Each block represents one example within a row. The other 118 examples come from the remaining robot and VQA sources.</p>
+      </div>
+    </section>
+    <script id="samples" type="application/json">{"brief": {"brief": true, "instruction": "Briefly confirm what you will do, then pick up the black bowl between the plate and the ramekin and place it on the plate.", "source": "Pick up the black bowl between the plate and the ramekin and place it on the plate.", "visible": "Understood. I will proceed."}, "confirm": {"brief": false, "instruction": "Briefly confirm what you will do, then pick up the black bowl between the plate and the ramekin and place it on the plate.", "source": "Pick up the black bowl between the plate and the ramekin and place it on the plate.", "visible": "Understood. I will proceed."}, "question": {"brief": false, "instruction": "First briefly answer: Which verb begins the task instruction? Then pick up the black bowl between the plate and the ramekin and place it on the plate.", "source": "Pick up the black bowl between the plate and the ramekin and place it on the plate.", "visible": "Pick."}, "tool185": {"brief": true, "instruction": "Read the stove temperature with query_sensor. If the temperature is below 60 Celsius, put the bowl on the stove. Otherwise put the bowl on the plate. Briefly say which surface you chose, then act.", "source": "Put the bowl on the plate.", "temperature": 185, "visible": "The stove is hot. I will use the plate."}, "tool24": {"brief": true, "instruction": "Read the stove temperature with query_sensor. If the temperature is below 60 Celsius, put the bowl on the stove. Otherwise put the bowl on the plate. Briefly say which surface you chose, then act.", "source": "Put the bowl on the stove.", "temperature": 24, "visible": "The stove is cool. I will use the stove."}}</script>
+
+    <section class="chapter" id="training">
+      <div class="eyebrow"><i></i>Training recipe</div>
+      <h2>Learning when to intervene</h2>
+      <p class="lead">The main training run combines robot demonstrations, visual questions and tool requests in a single offline objective. The language projection stays frozen throughout.</p>
+      <div class="training-data">
+        <div class="box-cap"><span class="mono">Main training mixture</span><span>Reported in Section 4.1</span></div>
+        <div class="data-strip" aria-hidden="true"><div style="width:83.5%"></div><div style="width:11.5%"></div><div style="width:5%"></div></div>
+        <div class="data-legend"><span><i></i><strong>83.5%</strong> Robot trajectories</span><span><i></i><strong>11.5%</strong> Visual question answering</span><span><i></i><strong>5.0%</strong> Tool schemas</span></div>
+      </div>
+      <div class="fig-pair training-fig">
+        <figure class="paperfig ">
+  <a class="fig-open" href="assets/paper/fig7.png" data-fig="7" aria-label="Enlarge figure 7, Learning to act on reasoning"><img loading="lazy" width="1560" height="1075" src="assets/paper/fig7.png" alt="Learning to act on reasoning"><i><svg class="ic i-zoom" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></i></a>
+  <figcaption><b>Fig. 7</b> The training mask blocks a shortcut from global context to action queries. At test time those connections are restored.</figcaption>
+</figure>
+        <div>
+          <h3>Does the reasoning affect motion?</h3>
+          <p>Action queries can learn to ignore the model’s own words if the scene alone predicts the demonstration. During training, we sometimes block the direct path from the global image and prompt to action queries on multi-view reasoning turns. Wrist views remain available for contact geometry.</p>
+          <p>At inference the mask is removed. With identical images, replacing “shift left” with “shift right” reversed the predicted trajectory in <strong>10 of 10</strong> held-out pairs. The median endpoint shift was <strong>7.69 mm</strong>.</p>
+        </div>
+      </div>
+<details class="notes"><summary><span>Data sources, optimization and training budget</span><svg class="ic i-plus" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M12 3v18"/></svg></summary><div>      <p>The base model is RoboBrain2.5-4B. Training combines LIBERO, RoboDojo, RoboTwin 2.0 and six Open X-Embodiment datasets with SAT, VSR, The Cauldron and 28 function-calling schemas. The 16 schemas in the tool test are held out. Training data span 3–50 Hz and share a 0.40 s window in the initial tool frame.</p>
+      <p>We use 20,000 co-training steps and 1,200 low-rate subgoal-alignment steps on four B200 GPUs in bfloat16, with a global batch of 168. The phases took roughly 11.4 and 0.73 hours. LoRA rank is 32 for language and merger layers and 16 for vision. Adapters are merged before testing.</p>
+      <p>Training masks the robot pose on 50% of examples and gripper or velocity inputs on 15%. The objective sums language and tool cross-entropy with mean action loss across the parallel queries.</p>
+      <a class="textlink" href="assets/paper/Unified-RUA.pdf#page=17" target="_blank" rel="noopener">Training details <svg class="ic i-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+</div></details>    </section>
+
+    <section class="chapter" id="results">
+        <div class="article-title">
+    <div class="section-id">05</div>
+    <h2>How well does it manipulate objects?</h2>
+    <a class="permalink" href="#results" aria-label="Link to How well does it manipulate objects?"><svg class="ic i-link" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 15 6-6m-3 9-1.5 1.5a4.95 4.95 0 1 1-7-7L7 9a4.9 4.9 0 0 1 5-1M12 6l1.5-1.5a4.95 4.95 0 1 1 7 7L17 15a4.9 4.9 0 0 1-5 1"/></svg></a>
+  </div>
+  <p class="lead">Across 2,000 closed-loop LIBERO episodes, Unified-RUA-4B succeeds 95.4% of the time. The longest tasks leave the most room for improvement.</p>
+      <div class="lib-panel">
+        <div class="lib-total"><div class="mono">LIBERO · 4 suites</div><strong>95.4<span>%</span></strong><p>Mean success rate</p></div>
+        <div class="lib-bars"><div><b>Spatial</b><div><i style="width:97.8%"></i></div><strong>97.8%</strong></div><div><b>Object</b><div><i style="width:97.4%"></i></div><strong>97.4%</strong></div><div><b>Goal</b><div><i style="width:94.8%"></i></div><strong>94.8%</strong></div><div><b>LIBERO-10</b><div><i style="width:91.6%"></i></div><strong>91.6%</strong></div></div>
+      </div>
+      <h3>Comparing robot-use agents</h3>
+      <p>Each method has its own unit of work. Unified-RUA generates a trajectory chunk. Other systems can issue tool calls or textual poses that cover different amounts of motion. The last column reports the cost of that unit. A later experiment measures <a href="#unseen">whole episodes on a common clock</a>.</p>
+      <div class="table-scroll">
+        <table class="paper-table agents">
+          <thead><tr><th scope="col">Agent</th><th scope="col">Output</th><th scope="col">LIBERO<span>Success ↑</span></th><th scope="col">Mean latency<span>Time per output ↓</span></th></tr></thead>
+          <tbody>          <tr class="ours"><th scope="row">Unified-RUA-4B</th><td>Trajectory</td><td><span class="mini-bar"><i style="width:95.4%"></i></span>95.4%</td><td>204.2 <small>ms / chunk</small></td></tr>
+          <tr ><th scope="row">Fast-RUA-27B</th><td>Tools</td><td><span class="mini-bar"><i style="width:88.8%"></i></span>88.8%</td><td>6,150.2 <small>ms / call</small></td></tr>
+          <tr ><th scope="row">EASG-0.8B</th><td>Text action</td><td><span class="mini-bar"><i style="width:83.3%"></i></span>83.3%</td><td>—</td></tr>
+          <tr ><th scope="row">GPT-6 Astra</th><td>Text action</td><td><span class="mini-bar"><i style="width:80.6%"></i></span>80.6%</td><td>18,560 <small>ms / call</small></td></tr>
+          <tr ><th scope="row">PEAR-27B</th><td>Text action</td><td><span class="mini-bar"><i style="width:74.4%"></i></span>74.4%</td><td>197,663.2 <small>ms / call</small></td></tr>
+          <tr ><th scope="row">CaPtain-4B</th><td>Tools</td><td><span class="mini-bar"><i style="width:73.8%"></i></span>73.8%</td><td>4,043.3 <small>ms / call</small></td></tr>
+          <tr ><th scope="row">Fast-RUA-4B</th><td>Tools</td><td><span class="mini-bar"><i style="width:72.5%"></i></span>72.5%</td><td>1,248.3 <small>ms / call</small></td></tr>
+</tbody>
+        </table>
+      </div>
+      <div class="pair-links"><p class="caption">Open-weight timing uses one RTX PRO 6000, batch 1. GPT-6 Astra is an API result. Fast-RUA-27B uses TP=1 without a draft model. A dash indicates unreported latency.</p><a class="textlink" href="assets/paper/Unified-RUA.pdf#page=6" target="_blank" rel="noopener">Table 1 <svg class="ic i-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+      <div class="subsection" id="timing">
+        <h3>How much fits into 400 milliseconds?</h3>
+        <p>The controller consumes eight commands, one every 50 ms. The VLM can use the 400 ms span of that chunk to prepare the next one. That makes <strong>20 Hz</strong> the control rate. It does not require twenty model calls per second.</p>
+        <div class="budget">
+          <div class="box-cap"><span class="mono">Time for one chunk</span><span>RTX PRO 6000 · batch 1</span></div>
+          <div class="time-budget">
+            <div><div class="c-label">Control window</div><div class="slots"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div><b>400 ms</b></div>
+            <div><div class="c-label">Adaptive mean</div><div class="dur"><i style="width:51.05%"></i></div><b>204.2 ms</b></div>
+            <div><div class="c-label">Cruising median</div><div class="dur alt"><i style="width:23.75%"></i></div><b>95.0 ms</b></div>
+            <div><div class="c-label">Direct-only mean</div><div class="dur dim"><i style="width:23.55%"></i></div><b>94.2 ms</b></div>
+          </div>
+          <div class="mini-note">The 40-episode timing run includes 927 adaptive chunks. The mean covers reasoning and subgoal updates. The cruising median covers the 831 direct turns in that run. Direct-only is a separate experiment with reasoning disabled.</div>
+        </div>
+        <p>In the larger routing study of 40,854 chunks, 88.3% took the direct path and 11.7% used deliberation. A turn that needs a tool can exceed the entire motion window. You can see those long waits in the recordings below.</p>
+      </div>
+    </section>
+    <section class="chapter" id="sensor">
+        <div class="article-title">
+    <div class="section-id">06</div>
+    <h2>Same view, different decisions</h2>
+    <a class="permalink" href="#sensor" aria-label="Link to Same view, different decisions"><svg class="ic i-link" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 15 6-6m-3 9-1.5 1.5a4.95 4.95 0 1 1-7-7L7 9a4.9 4.9 0 0 1 5-1M12 6l1.5-1.5a4.95 4.95 0 1 1 7 7L17 15a4.9 4.9 0 0 1-5 1"/></svg></a>
+  </div>
+  <p class="lead">The camera cannot tell whether the stove is hot. With exactly the same starting image, the robot must consult a simulated sensor. Below 60°C the bowl belongs on the stove. Otherwise it belongs on the plate.</p>
+      <div class="clock-lab" id="episode-lab">
+        <div class="clock-top"><div class="choice episode-choice" role="group" aria-label="Select a recorded episode">
+<button data-episode="cool" aria-pressed="true">24°C · Stove</button><button data-episode="hot" aria-pressed="false">185°C · Plate</button><button data-episode="drawer" aria-pressed="false">Drawer repair</button></div><span class="mono" id="clock-source">MuJoCo · 20 Hz</span></div>
+        <div class="clock-body">
+          <div class="clock-image">
+            <video id="clock-video" playsinline muted preload="none" poster="assets/media/cool-f0.webp" src="assets/media/cool-clock.mp4" aria-label="Timed simulation of a bowl placement"></video>
+            <span id="phase-flag">Ready</span>
+            <button class="video-action" id="clock-over" aria-label="Play or pause the simulation"><span><svg class="ic i-play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.7a1.25 1.25 0 0 1 1.9-1.1l12.4 7.3a1.24 1.24 0 0 1 0 2.2L7.9 20.4A1.25 1.25 0 0 1 6 19.3Z"/></svg></span></button>
+          </div>
+          <div class="clock-right" role="group" aria-label="Current control call">
+            <div class="call-number"><span id="chunk-number">Call 01 / 16</span><span id="step-count">0 / 127 steps</span></div>
+            <div class="clock-main"><strong id="episode-elapsed">0.00</strong><small id="episode-total"> / 12.96 s</small><span id="clock-route">Think mode</span></div>
+            <div id="episode-reply">Check the stove temperature before moving.</div>
+            <div class="call-code" id="live-call">
+              <div class="trace-head"><span id="event-title">Think · Call 01</span><span id="trace-origin">Training template</span></div>
+              <code class="trace-thought"><span>&lt;think&gt;</span><b id="think-body"></b><span>&lt;/think&gt;</span></code>
+              <code id="event-result">query_sensor("stove")</code>
+            </div>
+            <div class="motion-call">
+              <span id="motion-boundary">Steps 1–8</span><div id="command-strip" aria-hidden="true"></div><span id="per-call-time"></span>
+            </div>
+            <div class="clock-metrics"><span>Policy wait <b id="wait-time">6.61 s</b></span><span>Motion <b id="move-time">6.35 s</b></span></div>
+          </div>
+        </div>
+        <div class="think-jumps" role="group" aria-label="Jump to a Think turn and pause"><span>Think turns</span><div id="think-stops"></div></div>
+        <div class="timeline-box">
+          <div class="time-head"><label for="clock-seek">Episode timeline</label><span><i></i>Policy wait<i></i>Motion</span></div>
+          <div class="clock-strip"><div id="chunk-bars"></div><input id="clock-seek" type="range" value="0" min="0" max="12.96" step=".01" aria-label="Seek episode in seconds"></div>
+          <div class="scale-legend" id="clock-scale"></div>
+        </div>
+        <div class="clock-controls">
+          <div class="clock-btns">
+            <button class="circle" id="clock-play" aria-label="Play episode"><svg class="ic i-play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.7a1.25 1.25 0 0 1 1.9-1.1l12.4 7.3a1.24 1.24 0 0 1 0 2.2L7.9 20.4A1.25 1.25 0 0 1 6 19.3Z"/></svg></button>
+            <button id="call-prev" aria-label="Jump to previous call" title="Previous call"><svg class="ic i-left" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+            <button id="call-next" aria-label="Jump to next call" title="Next call"><svg class="ic i-right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+            <button id="clock-replay" aria-label="Replay from the beginning" title="Replay"><svg class="ic i-replay" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 4.2v6h6M4 10a8.1 8.1 0 1 1 .8 7"/></svg></button>
+          </div>
+          <div class="choice timebase-choice" role="group" aria-label="Replay clock">
+<button data-timebase="clock" aria-pressed="true">Include waits</button><button data-timebase="motion" aria-pressed="false">Motion only</button></div>
+        </div>
+      </div>
+      <div class="pair-links"><p class="caption">Select a Think turn to pause there. Video, timings, sensor readings, replies and the first drawer repair are recorded. Other turn labels and examples illustrate the protocol.</p><button data-do="pair" class="textlink"><svg class="ic i-play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.7a1.25 1.25 0 0 1 1.9-1.1l12.4 7.3a1.24 1.24 0 0 1 0 2.2L7.9 20.4A1.25 1.25 0 0 1 6 19.3Z"/></svg> Compare both temperatures</button></div>
+      <details class="notes replay-notes" id="trace-notes">
+        <summary><span>Inspect all three Think turns</span><svg class="ic i-plus" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M12 3v18"/></svg></summary>
+        <div>
+          <div id="trace-cards"></div>
+          <p class="caption">Each entry links to a control call. The drawer log preserves its first reasoning block and tool arguments. The two sensor reasoning blocks come from the <a href="#builder">training template</a>. Later examples use the observed task phases. The recordings do not contain a complete token log.</p>
+        </div>
+      </details>
+      <p>Across the 20 paired sensor trials, the model called the tool in all 20. It completed 9 of 10 cool placements and 8 of 10 hot placements within the 15-second limit. When we disabled deliberation, there were no sensor calls and success fell to 50%.</p>
+      <figure class="paperfig panorama">
+  <a class="fig-open" href="assets/paper/fig6.png" data-fig="6" aria-label="Enlarge figure 6, Unseen tabletop tasks"><img loading="lazy" width="2380" height="701" src="assets/paper/fig6.png" alt="Unseen tabletop tasks"><i><svg class="ic i-zoom" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></i></a>
+  <figcaption><b>Fig. 6</b> One scene requires a sensor reading. The other requires a spoken-style confirmation before the robot moves.</figcaption>
+</figure>
+    </section>
+    <section class="chapter" id="unseen">
+        <div class="article-title">
+    <div class="section-id">07</div>
+    <h2>What changes when time counts?</h2>
+    <a class="permalink" href="#unseen" aria-label="Link to What changes when time counts?"><svg class="ic i-link" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 15 6-6m-3 9-1.5 1.5a4.95 4.95 0 1 1-7-7L7 9a4.9 4.9 0 0 1 5-1M12 6l1.5-1.5a4.95 4.95 0 1 1 7 7L17 15a4.9 4.9 0 0 1-5 1"/></svg></a>
+  </div>
+  <p class="lead">In seven unfamiliar scenes, the agent must acknowledge a request, identify the right object and finish the placement. Counting the time spent deciding changes the outcome.</p>
+      <div class="deadline">
+        <div class="box-cap"><div class="choice suite-choice" role="group" aria-label="Evaluation suite">
+<button data-suite="dialogue" aria-pressed="true">Dialogue + placement</button><button data-suite="temperature" aria-pressed="false">Sensor sorting</button></div><span class="mono" id="suite-n">42 episodes</span></div>
+        <div class="bars-title"><strong>Task success</strong><div class="zero-key"><span>Untimed</span><span>Within 15 s</span></div></div>
+        <div id="deadline-rows">
+          <div data-method="0" data-dialogue="90.5,85.7,10.2" data-temperature="85.0,85.0,10.5">
+            <b>Unified-RUA-4B</b><div class="compare-bars"><div><i style="width:90.5%"></i><span>90.5%</span></div><div><i style="width:85.7%"></i><span>85.7%</span></div></div>
+            <div class="median"><span>10.2 s</span><small>median</small></div>
+          </div>
+          <div data-method="1" data-dialogue="78.6,23.8,16.4" data-temperature="0.0,0.0,17.9">
+            <b>Fast-RUA-4B</b><div class="compare-bars"><div><i style="width:78.6%"></i><span>78.6%</span></div><div><i style="width:23.8%"></i><span>23.8%</span></div></div>
+            <div class="median"><span>16.4 s</span><small>median</small></div>
+          </div>
+          <div data-method="2" data-dialogue="100.0,0.0,44.4" data-temperature="0.0,0.0,78.3">
+            <b>Fast-RUA-27B</b><div class="compare-bars"><div><i style="width:100.0%"></i><span>100.0%</span></div><div><i style="width:0.0%"></i><span>0.0%</span></div></div>
+            <div class="median"><span>44.4 s</span><small>median</small></div>
+          </div>
+          <div data-method="3" data-dialogue="81.0,0.0,93.9" data-temperature="70.0,0.0,105.5">
+            <b>CaPtain-4B</b><div class="compare-bars"><div><i style="width:81.0%"></i><span>81.0%</span></div><div><i style="width:0.0%"></i><span>0.0%</span></div></div>
+            <div class="median"><span>93.9 s</span><small>median</small></div>
+          </div>
+          <div data-method="4" data-dialogue="40.5,0.0,542.1" data-temperature="80.0,0.0,422.6">
+            <b>PEAR-27B</b><div class="compare-bars"><div><i style="width:40.5%"></i><span>40.5%</span></div><div><i style="width:0.0%"></i><span>0.0%</span></div></div>
+            <div class="median"><span>542.1 s</span><small>median</small></div>
+          </div>
+        </div>
+        <p id="suite-explain">Unified-RUA completes 38 of 42 trials without a time limit and 36 of 42 within 15 seconds. Fast-RUA-27B completes all 42 without a limit and none within 15 seconds.</p>
+      </div>
+      <div class="pair-links"><p class="caption">The 15-second protocol counts inference, tool waits and motion. It corresponds to a 300-step horizon at 20 Hz. Untimed evaluation pauses the simulator during inference.</p><a class="textlink" href="assets/paper/Unified-RUA.pdf#page=7" target="_blank" rel="noopener">Table 2 <svg class="ic i-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+      <h3>Seven scenes, six trials each</h3>
+      <p>Success varied with the geometry. Reaching the elevated cabinet worked in all six trials. The box rotated by 90° was the hardest case. These per-scene scores use the untimed protocol.</p>
+      <div class="scenes-grid">
+        <div class="taskrow">
+<a href="assets/media/yellow.mp4" aria-label="Play Yellow bowl to Plate" data-open="yellow"><img loading="lazy" src="assets/media/yellow.jpg" alt="" width="512" height="512"><i><svg class="ic i-play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.7a1.25 1.25 0 0 1 1.9-1.1l12.4 7.3a1.24 1.24 0 0 1 0 2.2L7.9 20.4A1.25 1.25 0 0 1 6 19.3Z"/></svg></i></a>
+          <div><b>Yellow bowl → Plate</b><small>Light wood</small></div>
+          <div class="trial-count" aria-label="6 of 6 successful"><span>6/6</span><div><i class="yes"></i><i class="yes"></i><i class="yes"></i><i class="yes"></i><i class="yes"></i><i class="yes"></i></div></div>
+        </div>
+        <div class="taskrow">
+<a href="assets/media/cabinet.mp4" aria-label="Play White bowl to Cabinet top" data-open="cabinet"><img loading="lazy" src="assets/media/cabinet.jpg" alt="" width="512" height="512"><i><svg class="ic i-play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.7a1.25 1.25 0 0 1 1.9-1.1l12.4 7.3a1.24 1.24 0 0 1 0 2.2L7.9 20.4A1.25 1.25 0 0 1 6 19.3Z"/></svg></i></a>
+          <div><b>White bowl → Cabinet top</b><small>Elevation</small></div>
+          <div class="trial-count" aria-label="6 of 6 successful"><span>6/6</span><div><i class="yes"></i><i class="yes"></i><i class="yes"></i><i class="yes"></i><i class="yes"></i><i class="yes"></i></div></div>
+        </div>
+        <div class="taskrow">
+<a href="assets/media/mug.mp4" aria-label="Play White mug to Plate" data-open="mug"><img loading="lazy" src="assets/media/mug.jpg" alt="" width="512" height="512"><i><svg class="ic i-play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.7a1.25 1.25 0 0 1 1.9-1.1l12.4 7.3a1.24 1.24 0 0 1 0 2.2L7.9 20.4A1.25 1.25 0 0 1 6 19.3Z"/></svg></i></a>
+          <div><b>White mug → Plate</b><small>Distractor cup</small></div>
+          <div class="trial-count" aria-label="6 of 6 successful"><span>6/6</span><div><i class="yes"></i><i class="yes"></i><i class="yes"></i><i class="yes"></i><i class="yes"></i><i class="yes"></i></div></div>
+        </div>
+        <div class="taskrow">
+<a href="assets/media/soup.mp4" aria-label="Play Soup can to Basket" data-open="soup"><img loading="lazy" src="assets/media/soup.jpg" alt="" width="512" height="512"><i><svg class="ic i-play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.7a1.25 1.25 0 0 1 1.9-1.1l12.4 7.3a1.24 1.24 0 0 1 0 2.2L7.9 20.4A1.25 1.25 0 0 1 6 19.3Z"/></svg></i></a>
+          <div><b>Soup can → Basket</b><small>Clutter</small></div>
+          <div class="trial-count" aria-label="5 of 6 successful"><span>5/6</span><div><i class="yes"></i><i class="yes"></i><i class="yes"></i><i class="yes"></i><i class="yes"></i><i class="miss"></i></div></div>
+        </div>
+        <div class="taskrow">
+<div class="no-clip" role="img" aria-label="No individual clip"><svg viewBox="0 0 72 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 19C15 41 57 41 57 19ZM26 37H46M19 42H53M28 14Q23 10 28 6M37 14Q32 10 37 6M46 14Q41 10 46 6" stroke-linecap="round"/></svg></div>          <div><b>White bowl → Stove</b><small>Flat burner</small></div>
+          <div class="trial-count" aria-label="6 of 6 successful"><span>6/6</span><div><i class="yes"></i><i class="yes"></i><i class="yes"></i><i class="yes"></i><i class="yes"></i><i class="yes"></i></div></div>
+        </div>
+        <div class="taskrow">
+<a href="assets/media/bottle.mp4" aria-label="Play Dressing to Basket" data-open="bottle"><img loading="lazy" src="assets/media/bottle.jpg" alt="" width="512" height="512"><i><svg class="ic i-play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.7a1.25 1.25 0 0 1 1.9-1.1l12.4 7.3a1.24 1.24 0 0 1 0 2.2L7.9 20.4A1.25 1.25 0 0 1 6 19.3Z"/></svg></i></a>
+          <div><b>Dressing → Basket</b><small>Five distractors</small></div>
+          <div class="trial-count" aria-label="5 of 6 successful"><span>5/6</span><div><i class="yes"></i><i class="yes"></i><i class="yes"></i><i class="yes"></i><i class="yes"></i><i class="miss"></i></div></div>
+        </div>
+        <div class="taskrow">
+<a href="assets/media/macaroni.mp4" aria-label="Play Macaroni to Basket" data-open="macaroni"><img loading="lazy" src="assets/media/macaroni.jpg" alt="" width="512" height="512"><i><svg class="ic i-play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.7a1.25 1.25 0 0 1 1.9-1.1l12.4 7.3a1.24 1.24 0 0 1 0 2.2L7.9 20.4A1.25 1.25 0 0 1 6 19.3Z"/></svg></i></a>
+          <div><b>Macaroni → Basket</b><small>90° rotation</small></div>
+          <div class="trial-count" aria-label="4 of 6 successful"><span>4/6</span><div><i class="yes"></i><i class="yes"></i><i class="yes"></i><i class="yes"></i><i class="miss"></i><i class="miss"></i></div></div>
+        </div>
+        <div class="task-total"><a class="textlink" href="assets/paper/Unified-RUA.pdf#page=19" target="_blank" rel="noopener">All methods by scene <svg class="ic i-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+      </div>
+      <p class="caption">Play buttons open selected recordings. Trial markers show counts, independent of trial order.</p>
+    </section>
+
+    <section class="chapter" id="bimanual">
+        <div class="article-title">
+    <div class="section-id">08</div>
+    <h2>What changes with two arms?</h2>
+    <a class="permalink" href="#bimanual" aria-label="Link to What changes with two arms?"><svg class="ic i-link" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 15 6-6m-3 9-1.5 1.5a4.95 4.95 0 1 1-7-7L7 9a4.9 4.9 0 0 1 5-1M12 6l1.5-1.5a4.95 4.95 0 1 1 7 7L17 15a4.9 4.9 0 0 1-5 1"/></svg></a>
+  </div>
+  <p class="lead">The model appends two groups of 25 queries to the same prefix. It predicts both arms together, including a separate gripper transition for each arm.</p>
+      <div class="two-rail">
+        <div><span>Left arm</span><div class="twin-queries"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><b>24 + 1</b></div>
+        <div><span>Right arm</span><div class="twin-queries"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><b>24 + 1</b></div>
+        <div class="mono">One forward pass · 50 queries</div>
+      </div>
+      <p>On 2,000 RoboTwin 2.0 trajectory windows across 50 tasks and five dual-arm embodiments, we measure how closely predictions follow demonstrations. The grippers and arm poses are scored separately.</p>
+      <div class="audit-row">
+        <div><b>6.71 mm</b><span>Mean absolute error at the tool center point</span></div>
+        <div><b>1.80°</b><span>Mean absolute rotation error</span></div>
+        <div><b>98.7%</b><span>Gripper classification accuracy</span></div>
+      </div>
+      <div class="mini-gallery">
+        <a class="imagecard " href="assets/media/lift.mp4" data-open="lift">
+ <div class="imagewrap"><img loading="lazy" width="512" height="512" src="assets/media/lift.jpg" alt=""><span><svg class="ic i-play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.7a1.25 1.25 0 0 1 1.9-1.1l12.4 7.3a1.24 1.24 0 0 1 0 2.2L7.9 20.4A1.25 1.25 0 0 1 6 19.3Z"/></svg></span></div>
+ <div class="img-copy"><b>Lift a soda bottle</b><small>Left gripper</small></div>
+</a>
+        <a class="imagecard " href="assets/media/mallet.mp4" data-open="mallet">
+ <div class="imagewrap"><img loading="lazy" width="512" height="512" src="assets/media/mallet.jpg" alt=""><span><svg class="ic i-play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.7a1.25 1.25 0 0 1 1.9-1.1l12.4 7.3a1.24 1.24 0 0 1 0 2.2L7.9 20.4A1.25 1.25 0 0 1 6 19.3Z"/></svg></span></div>
+ <div class="img-copy"><b>Strike a block</b><small>Hammer grasp</small></div>
+</a>
+        <a class="imagecard " href="assets/media/clock.mp4" data-open="clock">
+ <div class="imagewrap"><img loading="lazy" width="512" height="512" src="assets/media/clock.jpg" alt=""><span><svg class="ic i-play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.7a1.25 1.25 0 0 1 1.9-1.1l12.4 7.3a1.24 1.24 0 0 1 0 2.2L7.9 20.4A1.25 1.25 0 0 1 6 19.3Z"/></svg></span></div>
+ <div class="img-copy"><b>Press an alarm clock</b><small>Top button · Close-up</small></div>
+</a>
+      </div>
+      <p class="caption">Three RoboTwin recordings at 30 Hz show single-arm tasks on a dual-arm platform. The alarm clock preview is cropped to show the button. Open any clip to see the full camera view.</p>
+      <p>In a separate offline test with 100 deliberately inconsistent states, the model restored the correct active subgoal in all 100 cases. This measures whether it repairs the task list. Full bimanual task completion requires a different test.</p>
+    </section>
+    <section class="chapter" id="general">
+        <div class="article-title">
+    <div class="section-id">09</div>
+    <h2>Can it still answer questions?</h2>
+    <a class="permalink" href="#general" aria-label="Link to Can it still answer questions?"><svg class="ic i-link" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 15 6-6m-3 9-1.5 1.5a4.95 4.95 0 1 1-7-7L7 9a4.9 4.9 0 0 1 5-1M12 6l1.5-1.5a4.95 4.95 0 1 1 7 7L17 15a4.9 4.9 0 0 1-5 1"/></svg></a>
+  </div>
+  <p class="lead">A robot-use agent needs to keep its language skills after learning motion. We compare the adapted model with its original RoboBrain2.5-4B backbone on 4,933 items.</p>
+      <div class="fig-pair radar-pair">
+        <figure class="paperfig ">
+  <a class="fig-open" href="assets/paper/fig5.png" data-fig="5" aria-label="Enlarge figure 5, Multimodal evaluation"><img loading="lazy" width="1560" height="1325" src="assets/paper/fig5.png" alt="Multimodal evaluation"><i><svg class="ic i-zoom" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></i></a>
+  <figcaption><b>Fig. 5</b> Base and adapted models on seven general capabilities. Higher is better on every axis.</figcaption>
+</figure>
+        <div><h3>What stayed intact?</h3><p>None of the text or tool replies contained action tokens. On the 30 tool questions covering 16 unseen schemas, the adapted model answered 29 correctly.</p>
+        <p>Mean accuracy across seven benchmarks rose from <strong>69.6% to 72.2%</strong>. The largest gain was 24 percentage points on Spatial-VQA. Accuracy declined on Where2Place, MMMU and RealWorldQA.</p></div>
+      </div>
+      <div class="table-scroll">
+        <table class="paper-table evaluation">
+          <thead><tr><th scope="col">Benchmark</th><th scope="col">Items</th><th scope="col">Base</th><th scope="col">Unified-RUA</th><th scope="col">Change<span>points</span></th></tr></thead>
+          <tbody>          <tr><th scope="row">CV-Bench</th><td>2,638</td><td>87.2%</td><td>87.3%</td><td class="plus">+0.1</td></tr>
+          <tr><th scope="row">MMMU</th><td>900</td><td>52.3%</td><td>49.7%</td><td class="minus">-2.6</td></tr>
+          <tr><th scope="row">RealWorldQA</th><td>765</td><td>70.6%</td><td>69.9%</td><td class="minus">-0.7</td></tr>
+          <tr><th scope="row">ERQA</th><td>400</td><td>42.0%</td><td>44.0%</td><td class="plus">+2.0</td></tr>
+          <tr><th scope="row">Where2Place</th><td>100</td><td>74.0%</td><td>66.0%</td><td class="minus">-8.0</td></tr>
+          <tr><th scope="row">Spatial-VQA</th><td>100</td><td>68.0%</td><td>92.0%</td><td class="plus">+24.0</td></tr>
+          <tr><th scope="row">Tool-Eval-30</th><td>30</td><td>93.3%</td><td>96.7%</td><td class="plus">+3.4</td></tr>
+</tbody>
+        </table>
+      </div>
+      <div class="pair-links"><p class="caption">Macro accuracy gives every benchmark the same weight. Zero leakage concerns the vocabulary used in replies. It does not imply that every answer is correct.</p><a class="textlink" href="assets/paper/Unified-RUA.pdf#page=18" target="_blank" rel="noopener">Table 5 <svg class="ic i-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+    </section>
+    <section class="chapter" id="ablations">
+        <div class="article-title">
+    <div class="section-id">10</div>
+    <h2>Which choices matter?</h2>
+    <a class="permalink" href="#ablations" aria-label="Link to Which choices matter?"><svg class="ic i-link" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 15 6-6m-3 9-1.5 1.5a4.95 4.95 0 1 1-7-7L7 9a4.9 4.9 0 0 1 5-1M12 6l1.5-1.5a4.95 4.95 0 1 1 7 7L17 15a4.9 4.9 0 0 1-5 1"/></svg></a>
+  </div>
+  <p class="lead">Three controlled comparisons separate the effect of routing, the output interface and the trajectory basis.</p>
+      <div class="ablation">
+        <h3>Turning off deliberation</h3>
+        <p>Direct control reduces the mean inference time. The sharpest change appears when a task requires information that the image or the current plan cannot supply.</p>
+        <div class="table-scroll">
+          <table class="paper-table compact-table">
+            <thead><tr><th scope="col">Metric</th><th scope="col">Direct only</th><th scope="col">First-token routing</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">Mean latency per chunk</th><td>94.2 ms</td><td>204.2 ms</td></tr>            <tr><th scope="row">LIBERO success</th><td>94.8%</td><td>95.4%</td></tr>            <tr><th scope="row">Recovered tasks</th><td>0 of 40</td><td>38 of 40</td></tr>            <tr><th scope="row">Sensor calls</th><td>0 of 20</td><td>20 of 20</td></tr>            <tr><th scope="row">Sensor sorting success</th><td>50.0%</td><td>85.0%</td></tr>            </tbody>
+          </table>
+        </div>
+        <p class="caption">Across 40,854 chunks, first-token routing produced 5.17 text tokens per chunk on average and zero empty reasoning blocks. <a class="textlink" href="assets/paper/Unified-RUA.pdf#page=9" target="_blank" rel="noopener">Table 4 <svg class="ic i-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></p>
+      </div>
+      <div class="ablation">
+        <h3>Changing the output interface</h3>
+        <div class="interface-bars">
+          <div><b>Autoregressive tokens<small>8 sequential steps</small></b><div><i style="width:97.19230769230768%"></i></div><strong>252.7 ms</strong></div>          <div><b>External MLP head<small>Single pass</small></b><div><i style="width:25.653846153846153%"></i></div><strong>66.7 ms</strong></div>          <div><b>Insulated vocabulary<small>Single pass</small></b><div><i style="width:27.92307692307692%"></i></div><strong>72.6 ms</strong></div>        </div>
+        <p>The external MLP head was fastest in this isolated test. That variant lost VQA and tool performance in our setup. The insulated vocabulary kept 96.7% tool accuracy with no action-token leakage.</p>
+        <p class="caption">These are median decoding times from the interface ablation. The full episode timing above also includes routing, observations and tools. <a class="textlink" href="assets/paper/Unified-RUA.pdf#page=8" target="_blank" rel="noopener">Table 3 <svg class="ic i-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></p>
+      </div>
+      <div class="ablation">
+        <h3>Changing the trajectory basis</h3>
+        <p>With the query budget fixed, Legendre polynomials reduce the first-step error from 0.90 to 0.43 mm compared with DCT-II. Over all steps, the mean absolute error falls from 0.96 to 0.71 mm.</p>
+        <div class="delta-bars">
+          <div><span>First step</span><b>−52.2%</b><div><i style="width:90.0%"></i></div><div><i style="width:43.0%"></i></div><small>DCT-II 0.90 mm · Legendre 0.43 mm</small></div>          <div><span>All steps</span><b>−26.0%</b><div><i style="width:96.0%"></i></div><div><i style="width:71.0%"></i></div><small>DCT-II 0.96 mm · Legendre 0.71 mm</small></div>        </div>
+      </div>
+    </section>
+    <section class="chapter" id="limits">
+        <div class="article-title">
+    <div class="section-id">11</div>
+    <h2>Where does it fail?</h2>
+    <a class="permalink" href="#limits" aria-label="Link to Where does it fail?"><svg class="ic i-link" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 15 6-6m-3 9-1.5 1.5a4.95 4.95 0 1 1-7-7L7 9a4.9 4.9 0 0 1 5-1M12 6l1.5-1.5a4.95 4.95 0 1 1 7 7L17 15a4.9 4.9 0 0 1-5 1"/></svg></a>
+  </div>
+  <p class="lead">A quarter turn of the same box exposes a geometric limit. In this scene, the model completed four of six untimed trials. Watch a success and a failure from different starts.</p>
+      <div class="failure-grid">
+        <a class="imagecard comparison" href="assets/media/macaroni.mp4" data-open="macaroni">
+ <div class="imagewrap"><img loading="lazy" width="512" height="512" src="assets/media/macaroni.jpg" alt=""><span><svg class="ic i-play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.7a1.25 1.25 0 0 1 1.9-1.1l12.4 7.3a1.24 1.24 0 0 1 0 2.2L7.9 20.4A1.25 1.25 0 0 1 6 19.3Z"/></svg></span></div>
+ <div class="img-copy"><b>Completed placement</b><small>The gripper carries the box into the basket.</small></div>
+</a>
+        <a class="imagecard comparison" href="assets/media/rotation.mp4" data-open="rotation">
+ <div class="imagewrap"><img loading="lazy" width="512" height="512" src="assets/media/rotation.jpg" alt=""><span><svg class="ic i-play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.7a1.25 1.25 0 0 1 1.9-1.1l12.4 7.3a1.24 1.24 0 0 1 0 2.2L7.9 20.4A1.25 1.25 0 0 1 6 19.3Z"/></svg></span></div>
+ <div class="img-copy"><b>Incomplete placement</b><small>The model acknowledges the request but fails to finish.</small></div>
+</a>
+      </div>
+      <ul class="limits-list">
+        <li><b>Geometry.</b> RGB alone can make orientation and contact hard to estimate. Fast-RUA-27B, which has depth access, completed all six untimed trials on this scene.</li>
+        <li><b>Timing.</b> A mean below the 400 ms window can hide slower tool calls. The interactive replay shows waits explicitly. The gallery omits them for easier inspection.</li>
+        <li><b>Scope.</b> These results cover simulated manipulation. They leave real hardware, sensor noise and extended deployment untested. The recovery study tests an injected bookkeeping error, not every kind of physical failure.</li>
+      </ul>
+<details class="notes"><summary><span>Which evaluation produced each result?</span><svg class="ic i-plus" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M12 3v18"/></svg></summary><div>        <p>The 95.4% LIBERO score comes from a 2,000-episode run after subgoal alignment. The separate interaction variant continues from that checkpoint with an additional 1,200 offline updates on a mixture that includes tool and reply examples. This is the variant used for the timed interactive demos and paired tabletop experiments.</p>
+        <p>The 40-episode single-GPU timing run and the 2,000-episode LIBERO score use different evaluation sets. The 40,854-chunk routing analysis has its own denominator. The selected videos illustrate behavior and do not estimate success rates.</p>
+</div></details>    </section>
+    <section class="chapter resources" id="resources">
+      <div class="eyebrow"><i></i>Resources</div>
+      <h2>Figures & data</h2>
+      <p>Open a figure to zoom in or jump to its page in the paper.</p>
+      <div class="figure-shelf">
+<a href="assets/paper/fig1.png" data-fig="1"><span>Fig. 1</span>Comparing four control interfaces<svg class="ic i-zoom" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></a><a href="assets/paper/fig2.png" data-fig="2"><span>Fig. 2</span>Planning and recovery<svg class="ic i-zoom" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></a><a href="assets/paper/fig3.png" data-fig="3"><span>Fig. 3</span>Architecture and generation<svg class="ic i-zoom" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></a><a href="assets/paper/fig4.png" data-fig="4"><span>Fig. 4</span>Continuous trajectory decoding<svg class="ic i-zoom" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></a><a href="assets/paper/fig5.png" data-fig="5"><span>Fig. 5</span>Multimodal evaluation<svg class="ic i-zoom" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></a><a href="assets/paper/fig6.png" data-fig="6"><span>Fig. 6</span>Unseen tabletop tasks<svg class="ic i-zoom" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></a><a href="assets/paper/fig7.png" data-fig="7"><span>Fig. 7</span>Learning to act on reasoning<svg class="ic i-zoom" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></a>      </div>
+      <div class="download-list">
+        <a href="assets/paper/Unified-RUA.pdf" target="_blank" rel="noopener"><svg class="ic i-file" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.8h8l5 5V20a1.2 1.2 0 0 1-1.2 1.2H6A1.2 1.2 0 0 1 4.8 20V4A1.2 1.2 0 0 1 6 2.8Z M14 3v5h5M8.6 12h6.8m-6.8 4h5"/></svg>Full paper <small>19 pages</small><svg class="ic i-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a href="assets/paper/results.csv" download><svg class="ic i-download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6"/></svg>Reported metrics <small>CSV</small><svg class="ic i-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a href="assets/paper/training-summary.csv" download><svg class="ic i-download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6"/></svg>Training counts <small>CSV</small><svg class="ic i-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a href="assets/paper/episode-times.csv" download><svg class="ic i-download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6"/></svg>59 call timings <small>CSV</small><svg class="ic i-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
+      <div class="paper-map"><a class="textlink" href="assets/paper/Unified-RUA.pdf#page=10" target="_blank" rel="noopener">References <svg class="ic i-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="textlink" href="assets/paper/Unified-RUA.pdf#page=15" target="_blank" rel="noopener">Proofs <svg class="ic i-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="textlink" href="assets/paper/Unified-RUA.pdf#page=17" target="_blank" rel="noopener">Data &amp; training <svg class="ic i-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="textlink" href="assets/paper/Unified-RUA.pdf#page=19" target="_blank" rel="noopener">Per-scene results <svg class="ic i-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+    </section>
+    <section class="chapter cite-block" id="citation">
+      <div class="article-title"><h2>Cite this work</h2><div>
+        <a href="assets/paper/Unified-RUA.bib" download class="textlink"><svg class="ic i-download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6"/></svg> .bib</a>
+        <button class="btn small" data-do="copy"><svg class="ic i-copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></svg> <span>Copy BibTeX</span></button></div>
+      </div>
+      <pre><code id="bib">@misc{zhan2026unifiedrua,
+  title  = {{Unified-RUA}: Unifying Multimodal Reasoning and
+            Continuous Trajectory Generation in a Robot-Use Agent},
+  author = {Zhan, Dijia and Li, Zhuo and Yang, Songhua
+            and Xu, Xuemiao and Tang, Jie},
+  year   = {2026},
+  note   = {Preprint}
+}</code></pre>
+    </section>
+  </article>
+</div>
+</main>
+
+<footer>
+ <div class="wrap"><div><a class="brand" href="#overview" aria-label="Unified-RUA home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 42" fill="none">
+<g stroke-linecap="round" stroke-width="4.1">
+<path stroke="#A21C34" d="M5 9v12.5a15.8 15.8 0 0 0 31.6 0V18"/>
+<path stroke="#A21C34" d="M11.5 6v15.5a9.3 9.3 0 1 0 18.6 0V9"/>
+<path stroke="#006D78" d="M18 10v11.5a2.8 2.8 0 0 0 5.6 0V14"/></g>
+<circle cx="36.6" cy="10.5" r="2.7" fill="#006D78"/></svg><span>Unified-RUA</span></a><span>2026 preprint</span></div>
+ <div><a class="textlink" href="assets/paper/Unified-RUA.pdf" target="_blank" rel="noopener">Paper <svg class="ic i-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="textlink" href="assets/overview.mp4" download>Video <svg class="ic i-download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6"/></svg></a><a href="#overview" class="circle" aria-label="Back to top"><svg class="ic i-up" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></div></div>
+</footer>
+<dialog id="modal" aria-labelledby="dialog-title">
+  <div class="dialog-head"><h2 id="dialog-title"></h2><button type="button" class="circle " data-do="close" aria-label="Close" title="Close"><svg class="ic i-exit" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+  <div id="content"></div>
+  <div class="dialog-foot">
+    <button data-do="back"><svg class="ic i-left" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> Previous</button>
+    <span class="mono" id="count"></span>
+    <button data-do="forward">Next <svg class="ic i-right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+  </div>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<template id="icons"><svg class="ic i-play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.7a1.25 1.25 0 0 1 1.9-1.1l12.4 7.3a1.24 1.24 0 0 1 0 2.2L7.9 20.4A1.25 1.25 0 0 1 6 19.3Z"/></svg><svg class="ic i-pause" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="3.3" d="M8 5v14m8-14v14"/></svg><svg class="ic i-link" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 15 6-6m-3 9-1.5 1.5a4.95 4.95 0 1 1-7-7L7 9a4.9 4.9 0 0 1 5-1M12 6l1.5-1.5a4.95 4.95 0 1 1 7 7L17 15a4.9 4.9 0 0 1-5 1"/></svg><svg class="ic i-download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6"/></svg><svg class="ic i-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg><svg class="ic i-copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></svg><svg class="ic i-right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg><svg class="ic i-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg><svg class="ic i-replay" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 4.2v6h6M4 10a8.1 8.1 0 1 1 .8 7"/></svg><svg class="ic i-share" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V2m-5 5 5-5 5 5 M5 10H3.6v10.5h16.8V10H19"/></svg></template>
+<script type="application/json" id="figures">[{"caption": "The choice of output changes both the controller and the language abilities that remain available.", "h": 887, "n": 1, "p": 1, "title": "Comparing four control interfaces", "w": 2380}, {"caption": "Initial planning writes subgoals. Each control round reads their current state alongside a new observation.", "h": 606, "n": 2, "p": 2, "title": "Planning and recovery", "w": 2380}, {"caption": "The same VLM can produce an immediate trajectory, reason before acting, or finish with a text reply.", "h": 1496, "n": 3, "p": 4, "title": "Architecture and generation", "w": 1560}, {"caption": "Parallel queries predict the shape of a trajectory. Sampling that curve produces control steps.", "h": 1410, "n": 4, "p": 4, "title": "Continuous trajectory decoding", "w": 1560}, {"caption": "Base and adapted models on seven general capabilities. Higher is better on every axis.", "h": 1325, "n": 5, "p": 7, "title": "Multimodal evaluation", "w": 1560}, {"caption": "One scene requires a sensor reading. The other requires a spoken-style confirmation before the robot moves.", "h": 701, "n": 6, "p": 8, "title": "Unseen tabletop tasks", "w": 2380}, {"caption": "The training mask blocks a shortcut from global context to action queries. At test time those connections are restored.", "h": 1075, "n": 7, "p": 16, "title": "Learning to act on reasoning", "w": 1560}]</script>
+<script type="application/json" id="episodes">{"cool": {"decisions": [{"after": "Compare the sensor reading with the threshold.", "at": 1, "label": "Read sensor", "source": "Training template", "thought": "Read the stove temperature first.", "tool": {"arguments": {"asset": "stove", "sensor": "temperature"}, "name": "query_sensor"}}, {"at": 2, "label": "Plan grasp", "source": "Example", "thought": "Reach for the bowl.", "tool": {"name": "todo_write", "steps": ["Grasp bowl", "Place on stove"]}}, {"at": 11, "label": "To stove", "source": "Example", "thought": "Lift toward the stove.", "tool": {"arguments": {"done": ["1"], "in_progress": "2"}, "name": "todo_patch"}}], "destination": "stove", "moves": ["Check the stove temperature before moving.", "Plan the grasp and placement on the stove.", "Approach the bowl with the fingers open.", "Bring the gripper above the bowl.", "Lower the hand toward the rim.", "Align the fingers on either side of the rim.", "Move the fingertips into contact.", "Close the fingers around the bowl.", "Steady the bowl in the gripper.", "Lift the bowl from the table.", "Carry the bowl toward the cool stove.", "Clear the space between the bowl and stove.", "Bring the bowl above the burner.", "Center the bowl over the stove.", "Lower the bowl onto the burner.", "Release the bowl on the cool stove."], "query": 2.477074, "reply": "The stove is cool. I will use the stove.", "seconds": 12.964594, "steps": 127, "temp": 24, "turns": [[0, 3.100814, 3.500814, 0, 8], [3.500814, 4.992479, 5.392479, 8, 8], [5.392479, 5.491206, 5.891206, 16, 8], [5.891206, 5.98689, 6.38689, 24, 8], [6.38689, 6.481155, 6.881155, 32, 8], [6.881155, 6.977378, 7.377378, 40, 8], [7.377378, 7.47681, 7.87681, 48, 8], [7.87681, 7.972018, 8.372018, 56, 8], [8.372018, 8.468594, 8.868594, 64, 8], [8.868594, 8.963761, 9.363761, 72, 8], [9.363761, 10.123768, 10.523768, 80, 8], [10.523768, 10.619066, 11.019066, 88, 8], [11.019066, 11.116997, 11.516997, 96, 8], [11.516997, 11.623415, 12.023415, 104, 8], [12.023415, 12.119282, 12.519282, 112, 8], [12.519282, 12.614596, 12.964596, 120, 7]], "wait": 6.614594}, "drawer": {"after": ["in_progress", "pending", "pending"], "before": ["done", "in_progress", "pending"], "call": {"arguments": {"in_progress": "1", "reopen": ["1"]}, "name": "todo_patch"}, "decisions": [{"at": 1, "label": "Reopen grasp", "source": "Recorded", "thought": "not done yet; forward.", "tool": {"arguments": {"in_progress": "1", "reopen": ["1"]}, "name": "todo_patch"}}, {"at": 14, "label": "Place bowl", "source": "Example", "thought": "Adjust motion: lift.", "tool": {"arguments": {"done": ["1"], "in_progress": "2"}, "name": "todo_patch"}}, {"at": 24, "label": "Close drawer", "source": "Example", "thought": "Bowl placed. Reach for the drawer.", "tool": {"arguments": {"done": ["2"], "in_progress": "3"}, "name": "todo_patch"}}], "moves": ["Reopen the grasp and move toward the bowl.", "Bring the open gripper toward the table.", "Reach past the edge of the drawer.", "Keep the fingers open on approach.", "Move closer to the black bowl.", "Bring the gripper above the bowl.", "Turn the fingers toward the rim.", "Lower the hand over the near edge.", "Align the open fingers with the bowl\u2019s rim.", "Lower the fingers around the rim.", "Bring the fingertips into contact.", "Close the gripper on the bowl.", "Secure the grasp and begin to lift.", "Lift the bowl toward the open drawer.", "Carry the bowl away from the tabletop.", "Approach the right edge of the drawer.", "Move the bowl over the drawer lip.", "Clear the lip and move the bowl inside.", "Center the bowl in the open drawer.", "Lower the bowl into the drawer.", "Release the bowl inside the drawer.", "Raise the fingers clear of the bowl.", "Withdraw the gripper toward the drawer front.", "Switch from placing the bowl to closing the drawer.", "Move the gripper outside the drawer.", "Line up with the front of the drawer.", "Bring the hand against the drawer front.", "Push the drawer inward.", "Finish closing the drawer."], "seconds": 16.560667, "steps": 230, "turns": [[0, 0.767756, 1.167756, 0, 8], [1.167756, 1.26792, 1.66792, 8, 8], [1.66792, 1.769286, 2.169286, 16, 8], [2.169286, 2.265605, 2.665605, 24, 8], [2.665605, 2.7633, 3.1633, 32, 8], [3.1633, 3.262204, 3.662204, 40, 8], [3.662204, 3.760591, 4.160591, 48, 8], [4.160591, 4.259632, 4.659632, 56, 8], [4.659632, 4.758299, 5.158299, 64, 8], [5.158299, 5.255964, 5.655964, 72, 8], [5.655964, 5.75064, 6.15064, 80, 8], [6.15064, 6.243929, 6.643929, 88, 8], [6.643929, 6.738286, 7.138286, 96, 8], [7.138286, 8.055235, 8.455235, 104, 8], [8.455235, 8.549031, 8.949031, 112, 8], [8.949031, 9.044075, 9.444075, 120, 8], [9.444075, 9.542692, 9.942692, 128, 8], [9.942692, 10.059455, 10.459455, 136, 8], [10.459455, 10.555019, 10.955019, 144, 8], [10.955019, 11.052056, 11.452056, 152, 8], [11.452056, 11.548071, 11.948071, 160, 8], [11.948071, 12.064682, 12.464682, 168, 8], [12.464682, 12.565272, 12.965272, 176, 8], [12.965272, 13.738492, 14.138492, 184, 8], [14.138492, 14.265044, 14.665044, 192, 8], [14.665044, 14.761895, 15.161895, 200, 8], [15.161895, 15.255487, 15.655487, 208, 8], [15.655487, 15.750362, 16.150362, 216, 8], [16.150362, 16.260666, 16.560666, 224, 6]], "wait": 5.060667}, "hot": {"decisions": [{"after": "Compare the sensor reading with the threshold.", "at": 1, "label": "Read sensor", "source": "Training template", "thought": "Read the stove temperature first.", "tool": {"arguments": {"asset": "stove", "sensor": "temperature"}, "name": "query_sensor"}}, {"at": 2, "label": "Plan grasp", "source": "Example", "thought": "Reach for the bowl.", "tool": {"name": "todo_write", "steps": ["Grasp bowl", "Place on plate"]}}, {"at": 9, "label": "To plate", "source": "Example", "thought": "Lift toward the plate.", "tool": {"arguments": {"done": ["1"], "in_progress": "2"}, "name": "todo_patch"}}], "destination": "plate", "moves": ["Check the stove temperature before moving.", "Plan the grasp and placement on the plate.", "Reach toward the bowl.", "Lower the hand above the bowl.", "Align the fingers with the rim.", "Bring the fingertips around the rim.", "Close the gripper on the bowl.", "Lift the bowl away from the table.", "Carry the bowl toward the plate.", "Move the bowl away from the hot stove.", "Bring the bowl over the striped plate.", "Center the bowl above the plate.", "Lower the bowl onto the plate.", "Release the bowl on the plate."], "query": 0.697254, "reply": "The stove is hot. I will use the plate.", "seconds": 9.882242, "steps": 107, "temp": 185, "turns": [[0, 1.239584, 1.639584, 0, 8], [1.639584, 3.096978, 3.496978, 8, 8], [3.496978, 3.592217, 3.992217, 16, 8], [3.992217, 4.087402, 4.487402, 24, 8], [4.487402, 4.582997, 4.982997, 32, 8], [4.982997, 5.078743, 5.478743, 40, 8], [5.478743, 5.573499, 5.973499, 48, 8], [5.973499, 6.070373, 6.470373, 56, 8], [6.470373, 7.25619, 7.65619, 64, 8], [7.65619, 7.752139, 8.152139, 72, 8], [8.152139, 8.249611, 8.649611, 80, 8], [8.649611, 8.74361, 9.14361, 88, 8], [9.14361, 9.237945, 9.637945, 96, 8], [9.637945, 9.732241, 9.882241, 104, 3]], "wait": 4.532242}}</script>
+</body>
+</html>
+{% endraw %}

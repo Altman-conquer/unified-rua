@@ -392,6 +392,70 @@ function deepLink(){
    if(hash==='#demos'||hash.startsWith('#demos-'))openCollection(hash);
  }
 }
+// Compare recorded motions on demand. Hold the shorter run at its real end.
+(function(){
+ const root=$('#decision'),runs=$$('.decision-run',root),clips=runs.map(el=>$('video',el));
+ const [long,short]=clips,button=$('#play-decision'),legend=$('.decision-legend',root),bar=$('.decision-time',root);
+ let status='initial',frame=0,round=0;
+ function setStatus(value){
+  if(value===status)return;
+  status=value;
+  const active=value==='playing',complete=value==='complete';
+  const label=active?'Pause both':complete?'Replay both':value==='paused'?'Resume both':'Play both';
+  button.innerHTML=ic(active?'pause':complete?'replay':'play')+'<span>'+label+'</span>';
+  button.setAttribute('aria-label',label+' simulations');
+  bar.hidden=!(active||value==='paused');
+  legend.hidden=!bar.hidden;
+  root.dataset.playback=status;
+ }
+ function stop(next='paused'){
+  round++;
+  cancelAnimationFrame(frame);
+  for(const v of clips)v.pause();
+  if(next==='complete')runs.forEach(el=>el.classList.add('complete'));
+  setStatus(next);
+ }
+ function paint(){
+  if(status!=='playing')return;
+  if(long.ended){stop('complete');return}
+  if(long.duration>0)bar.style.setProperty('--played',Math.min(1,long.currentTime/long.duration));
+  if(short.ended)runs[1].classList.add('complete');
+  else if(!short.seeking&&short.readyState>=2&&long.currentTime<short.duration&&Math.abs(long.currentTime-short.currentTime)>.14)short.currentTime=long.currentTime;
+  frame=requestAnimationFrame(paint);
+ }
+ async function play(){
+  const ticket=++round,startAt=status==='paused'?long.currentTime:0;
+  if(status!=='paused'){
+   runs.forEach(el=>el.classList.remove('complete','has-frame'));
+   for(const v of clips)if(v.readyState)v.currentTime=0;
+   bar.style.setProperty('--played',0);
+  }
+  setStatus('playing');
+  try{
+   const active=clips.filter(v=>!Number.isFinite(v.duration)||startAt<v.duration);
+   await Promise.all(active.map(v=>v.play()));
+   if(ticket!==round)return;
+   // A cold network can start one recording before the other has buffered.
+   if(active.some(v=>Math.abs(v.currentTime-startAt)>.1)){
+    for(const v of active)v.currentTime=startAt;
+    await Promise.all(active.filter(v=>v.paused).map(v=>v.play()));
+    if(ticket!==round)return;
+   }
+   runs.forEach(el=>el.classList.add('has-frame'));
+   paint();
+  }catch{
+   if(ticket!==round)return;
+   stop('complete');
+   toast('Playback unavailable. Both final frames are shown.');
+  }
+ }
+ button.onclick=()=>status==='playing'?stop():play();
+ document.addEventListener('refresh-media',()=>{if(status==='playing'&&(modal.open||document.hidden))stop()});
+ new IntersectionObserver(([entry])=>{
+  if(!entry.isIntersecting&&status==='playing')stop();
+ }).observe(root);
+})();
+
 // Four operations per teaching stage. The recordings span multiple policy calls.
 const steps=[
  {decision:'Think',from:0,to:0,times:[2.75,2.5,2.8,2.35],
@@ -929,7 +993,7 @@ const chooseClock=choose('timebase',kind=>{
  const time=useWait?episodeData[recording].turns[i][1]+offset:track[i][3]/20+offset;
  loadTrack(recording,useWait,video.currentTime<.025?0:time,!video.paused);
 });
-$('[data-clock-link]').onclick=()=>{chooseClock('clock');chooseEpisode('drawer')};
+$$('[data-clock-link]').forEach(link=>link.onclick=()=>{chooseClock('clock');chooseEpisode(link.dataset.clockLink)});
 toggle.onclick=toggleClock;$('#clock-over').onclick=toggleClock;
 $('#clock-replay').onclick=()=>{goToTime(0);safePlay(video)};
 // Always navigate by call index. The slider rounds times to a hundredth of a second.

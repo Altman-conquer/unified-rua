@@ -17,7 +17,7 @@ layout: null
   <meta property="og:description" content="One 4B vision-language model answers questions, calls tools and generates continuous robot trajectories. Explore paired simulations, results and the Unified-RUA paper.">
   <meta property="og:image" content="{{ origin }}/assets/social.jpg">
   <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Unified-RUA. Concept illustration of a robotic arm and a motion trajectory.">
+  <meta property="og:image:alt" content="Unified-RUA places the bowl on the stove at 24°C and on the plate at 185°C in two simulations of the same scene.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="{{ origin }}/assets/social.jpg">
   <meta name="citation_title" content="Unified-RUA: Unifying Multimodal Reasoning and Continuous Trajectory Generation in a Robot-Use Agent">
@@ -32,9 +32,10 @@ layout: null
   <meta property="og:url" content="{{ origin }}/">
   <meta name="twitter:title" content="Unified-RUA · One model for reasoning, tools and motion">
   <meta name="twitter:description" content="One 4B vision-language model answers questions, calls tools and generates continuous robot trajectories. Explore paired simulations, results and the Unified-RUA paper.">
-  <meta name="twitter:image:alt" content="Unified-RUA. Concept illustration of a robotic arm and a motion trajectory.">
+  <meta name="twitter:image:alt" content="Unified-RUA places the bowl on the stove at 24°C and on the plate at 185°C in two simulations of the same scene.">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/arm.webp" as="image">
+  <link rel="preload" href="assets/media/cool-final.webp" as="image">
+  <link rel="preload" href="assets/media/hot-final.webp" as="image">
   <link rel="stylesheet" href="assets/site.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","url":"{{ origin }}/","mainEntityOfPage":"{{ origin }}/","name":"Unified-RUA: Unifying Multimodal Reasoning and Continuous Trajectory Generation in a Robot-Use Agent","headline":"Unified-RUA: Unifying Multimodal Reasoning and Continuous Trajectory Generation in a Robot-Use Agent","description":"One 4B vision-language model answers questions, calls tools and generates continuous robot trajectories. Explore paired simulations, results and the Unified-RUA paper.","inLanguage":"en","author":[{"@type":"Person","name":"Dijia Zhan"},{"@type":"Person","name":"Zhuo Li"},{"@type":"Person","name":"Songhua Yang"},{"@type":"Person","name":"Xuemiao Xu"},{"@type":"Person","name":"Jie Tang"}],"image":"{{ origin }}/assets/social.jpg","encoding":{"@type":"MediaObject","contentUrl":"{{ origin }}/assets/paper/Unified-RUA.pdf","encodingFormat":"application/pdf"}}</script>
   <script src="assets/site.js" defer></script>
@@ -44,12 +45,15 @@ layout: null
 <a class="skip" href="#main">Skip to research</a>
 <header class="topbar">
   <div class="wrap mast">
-    <a class="brand" href="#overview" aria-label="Unified-RUA home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 42" fill="none">
-<g stroke-linecap="round" stroke-width="4.1">
-<path stroke="#A21C34" d="M5 9v12.5a15.8 15.8 0 0 0 31.6 0V18"/>
-<path stroke="#A21C34" d="M11.5 6v15.5a9.3 9.3 0 1 0 18.6 0V9"/>
-<path stroke="#006D78" d="M18 10v11.5a2.8 2.8 0 0 0 5.6 0V14"/></g>
-<circle cx="36.6" cy="10.5" r="2.7" fill="#006D78"/></svg><span>Unified-RUA</span></a>
+    <a class="brand" href="#overview" aria-label="Unified-RUA home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" aria-hidden="true" fill="none">
+  <path stroke="#a21c34" stroke-width="6" stroke-linejoin="round" d="m7 35 2-16L26 7l9 10"/>
+  <path stroke="#a21c34" stroke-width="4" stroke-linecap="round" d="M3 38h13"/>
+  <circle cx="9" cy="19" r="5" fill="white" stroke="#a21c34" stroke-width="4"/>
+  <path stroke="#a21c34" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" d="m35 15-6 6 1 4m6-10 5 1 .5 6"/>
+  <path fill="#006d78" d="M18 30c0-2 1.7-3.5 3.5-3.5H37c2 0 3.5 1.5 3.5 3.5v6c0 2-1.5 3.5-3.5 3.5H28L22 44v-4.5h-.5C19.5 39.5 18 38 18 36Z"/>
+  <g fill="white"><circle cx="23" cy="33" r="1.65"/><circle cx="29" cy="33" r="1.65"/><circle cx="35" cy="33" r="1.65"/></g>
+</svg>
+<span>Unified-RUA</span></a>
     <nav id="nav" aria-label="Main navigation">
 <a href="#overview" aria-current="location">Overview</a><a href="#demos" >Demos</a><a href="#how-it-works" >How it works</a><a href="#method" >Method</a><a href="#synthesis" >Data synthesis</a><a href="#results" >Results</a><a href="#citation" >Citation</a>    </nav>
     <div class="utilities">
@@ -62,7 +66,6 @@ layout: null
 </header>
 <main id="main">
   <section class="hero wrap" id="overview" aria-labelledby="title">
-    <div class="visual"><img src="assets/arm.webp" width="1536" height="1024" fetchpriority="high" alt="Concept illustration of a robot gripper holding a red cube along a crimson and teal path."></div>
     <div class="intro">
       <div class="eyebrow hero-kicker"><i></i>Robot learning <span>/</span> Preprint 2026</div>
       <h1 id="title">Unified-<em>RUA</em></h1>
@@ -78,6 +81,42 @@ layout: null
         <a class="quiet" href="#how-it-works">How it works <svg class="ic i-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
       </div>
     </div>
+    <figure class="decision" id="decision" aria-label="How the stove temperature changes the robot’s action">
+      <div class="decision-prompt">Below 60°C, put the bowl on the stove.<br class="narrow-break"> Otherwise, use the plate.</div>
+      <div class="decision-split">
+        <a class="decision-query" href="#sensor" data-clock-link="cool" title="Inspect the sensor reading and call timings" aria-label="Inspect query_sensor call for the stove and replay timings">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4a6 6 0 0 0-1.6 6.3L3 18.5a1.9 1.9 0 0 0 2.6 2.6l8.1-8.3a6 6 0 0 0 7.6-7.6l-4 4-2.6-.6-.6-2.6 3.7-3.6A6 6 0 0 0 13 4Z"/></svg>
+          <code>query_sensor(<span>"stove"</span>)</code>
+        </a>
+        <i aria-hidden="true"></i><i aria-hidden="true"></i>
+      </div>
+      <div class="decisions">
+        <div class="decision-run cool" data-run="cool">
+          <div class="decision-scene">
+            <img src="assets/media/cool-final.webp" width="512" height="512" alt="The bowl is on the stove." fetchpriority="high">
+            <video muted playsinline preload="none" aria-hidden="true" tabindex="-1" src="assets/media/cool.mp4"></video>
+            <span class="reading"><svg class="ic i-thermo" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 14a4.65 4.65 0 1 1-5 0V5a2.5 2.5 0 0 1 5 0ZM12 10v8m5.5-12H20m-2.5 4H19"/></svg>24°C</span>
+            <span class="bowl-target" aria-hidden="true"></span>
+          </div>
+          <div class="decision-quote">“I will use the <strong>stove</strong>.”</div>
+        </div>
+        <div class="decision-run hot" data-run="hot">
+          <div class="decision-scene">
+            <img src="assets/media/hot-final.webp" width="512" height="512" alt="The bowl is on the plate." fetchpriority="high">
+            <video muted playsinline preload="none" aria-hidden="true" tabindex="-1" src="assets/media/hot.mp4"></video>
+            <span class="reading"><svg class="ic i-thermo" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 14a4.65 4.65 0 1 1-5 0V5a2.5 2.5 0 0 1 5 0ZM12 10v8m5.5-12H20m-2.5 4H19"/></svg>185°C</span>
+            <span class="bowl-target" aria-hidden="true"></span>
+          </div>
+          <div class="decision-quote">“I will use the <strong>plate</strong>.”</div>
+        </div>
+      </div>
+      <figcaption class="decision-controls">
+        <button id="play-decision" type="button" aria-label="Play both simulations"><svg class="ic i-play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6 4.7a1.25 1.25 0 0 1 1.9-1.1l12.4 7.3a1.24 1.24 0 0 1 0 2.2L7.9 20.4A1.25 1.25 0 0 1 6 19.3Z"/></svg><span>Play both</span></button>
+        <span class="decision-legend">Simulation <i>·</i> Motion only</span>
+        <span class="decision-time" hidden><i></i></span>
+        <button class="decision-expand" type="button" data-do="pair" title="Open synchronized replays" aria-label="Open synchronized replays"><svg class="ic i-expand" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6m12-6h6v6M9 21H3v-6m12 6h6v-6"/></svg></button>
+      </figcaption>
+    </figure>
   </section>
   <section class="wrap rail-section" id="demos" aria-labelledby="demos-title">
     <div class="rail-heading">
@@ -466,12 +505,15 @@ layout: null
           <span class="beat-number">2</span><span>First token</span><i></i>
         </button>
             <div class="node-art">
-              <div class="vlm-node"><span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 42" fill="none">
-<g stroke-linecap="round" stroke-width="4.1">
-<path stroke="#A21C34" d="M5 9v12.5a15.8 15.8 0 0 0 31.6 0V18"/>
-<path stroke="#A21C34" d="M11.5 6v15.5a9.3 9.3 0 1 0 18.6 0V9"/>
-<path stroke="#006D78" d="M18 10v11.5a2.8 2.8 0 0 0 5.6 0V14"/></g>
-<circle cx="36.6" cy="10.5" r="2.7" fill="#006D78"/></svg></span>VLM</div>
+              <div class="vlm-node"><span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" aria-hidden="true" fill="none">
+  <path stroke="#a21c34" stroke-width="6" stroke-linejoin="round" d="m7 35 2-16L26 7l9 10"/>
+  <path stroke="#a21c34" stroke-width="4" stroke-linecap="round" d="M3 38h13"/>
+  <circle cx="9" cy="19" r="5" fill="white" stroke="#a21c34" stroke-width="4"/>
+  <path stroke="#a21c34" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" d="m35 15-6 6 1 4m6-10 5 1 .5 6"/>
+  <path fill="#006d78" d="M18 30c0-2 1.7-3.5 3.5-3.5H37c2 0 3.5 1.5 3.5 3.5v6c0 2-1.5 3.5-3.5 3.5H28L22 44v-4.5h-.5C19.5 39.5 18 38 18 36Z"/>
+  <g fill="white"><circle cx="23" cy="33" r="1.65"/><circle cx="29" cy="33" r="1.65"/><circle cx="35" cy="33" r="1.65"/></g>
+</svg>
+</span>VLM</div>
               <svg class="fork" viewBox="0 0 160 40" preserveAspectRatio="none" aria-hidden="true"><path class="to-fast" d="M80 0V7Q80 18 70 18H51Q40 18 40 28V39"/><path class="to-think" d="M80 0V7Q80 18 90 18H109Q120 18 120 28V39"/></svg>
               <div class="fork-labels"><b class="fast-name">Fast</b><b class="think-name">Think</b></div>
               <code id="flow-choice"></code>
@@ -1162,12 +1204,15 @@ layout: null
 </main>
 
 <footer>
- <div class="wrap"><div><a class="brand" href="#overview" aria-label="Unified-RUA home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 42" fill="none">
-<g stroke-linecap="round" stroke-width="4.1">
-<path stroke="#A21C34" d="M5 9v12.5a15.8 15.8 0 0 0 31.6 0V18"/>
-<path stroke="#A21C34" d="M11.5 6v15.5a9.3 9.3 0 1 0 18.6 0V9"/>
-<path stroke="#006D78" d="M18 10v11.5a2.8 2.8 0 0 0 5.6 0V14"/></g>
-<circle cx="36.6" cy="10.5" r="2.7" fill="#006D78"/></svg><span>Unified-RUA</span></a><span>2026 preprint</span></div>
+ <div class="wrap"><div><a class="brand" href="#overview" aria-label="Unified-RUA home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" aria-hidden="true" fill="none">
+  <path stroke="#a21c34" stroke-width="6" stroke-linejoin="round" d="m7 35 2-16L26 7l9 10"/>
+  <path stroke="#a21c34" stroke-width="4" stroke-linecap="round" d="M3 38h13"/>
+  <circle cx="9" cy="19" r="5" fill="white" stroke="#a21c34" stroke-width="4"/>
+  <path stroke="#a21c34" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" d="m35 15-6 6 1 4m6-10 5 1 .5 6"/>
+  <path fill="#006d78" d="M18 30c0-2 1.7-3.5 3.5-3.5H37c2 0 3.5 1.5 3.5 3.5v6c0 2-1.5 3.5-3.5 3.5H28L22 44v-4.5h-.5C19.5 39.5 18 38 18 36Z"/>
+  <g fill="white"><circle cx="23" cy="33" r="1.65"/><circle cx="29" cy="33" r="1.65"/><circle cx="35" cy="33" r="1.65"/></g>
+</svg>
+<span>Unified-RUA</span></a><span>2026 preprint</span></div>
  <div><a class="textlink" href="assets/paper/Unified-RUA.pdf" target="_blank" rel="noopener">Paper <svg class="ic i-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="textlink" href="assets/overview.mp4" download>Video <svg class="ic i-download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6"/></svg></a><a href="#overview" class="circle" aria-label="Back to top"><svg class="ic i-up" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></div></div>
 </footer>
 <dialog id="modal" aria-labelledby="dialog-title">
